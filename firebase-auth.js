@@ -83,6 +83,8 @@ const PRESET_AVATARS = [
   { id:'av80', src:'https://ik.imagekit.io/ipromx/images/avatars/letigrebl/zayn9.webp',       label:'Zayn Flash 9' },
   { id:'av81', src:'https://ik.imagekit.io/ipromx/images/avatars/letigrebl/zack.webp',        label:'Zack Kingsley' },
   { id:'av82', src:'https://ik.imagekit.io/ipromx/images/avatars/letigrebl/enzo.webp',        label:'Enzo Castelli' },
+  { id:'av83', src:'https://ik.imagekit.io/ipromx/images/avatars/letigrebl/kane-foster.webp',        label:'Kane Foster' },
+  { id:'av84', src:'https://ik.imagekit.io/ipromx/images/avatars/letigrebl/jason-duval.webp',        label:'Jason Duval' },
 
 ];
 

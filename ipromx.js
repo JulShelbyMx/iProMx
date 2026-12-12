@@ -855,6 +855,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeUpdateM
 const _gimg = url => ({ src: url, dl: url + '?ik-attachment=true' });
 
 const GALLERY_IMAGES = [  // 375 images
+  _gimg('https://ik.imagekit.io/ipromx/images/letigrebl/kane-foster.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img128.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img293.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img348.webp'),
@@ -879,6 +880,8 @@ const GALLERY_IMAGES = [  // 375 images
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img171.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img73.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img279.webp'),
+    _gimg('https://ik.imagekit.io/ipromx/images/letigrebl/jason-duval-banner.webp'),
+    
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img89.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img101.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img290.webp'),
@@ -906,6 +909,7 @@ const GALLERY_IMAGES = [  // 375 images
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img29.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img287.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img172.webp'),
+  _gimg('https://ik.imagekit.io/ipromx/images/letigrebl/kane-foster-banner.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img340.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img201.webp'), //grande image
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img310.webp'),
@@ -995,6 +999,7 @@ const GALLERY_IMAGES = [  // 375 images
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img338.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img342.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img106.webp'),
+    _gimg('https://ik.imagekit.io/ipromx/images/letigrebl/kane-foster.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img221.webp'), //grande image
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img261.webp'),
   _gimg('https://ik.imagekit.io/ipromx/images/downloadimg/img269.webp'),
@@ -2202,7 +2207,8 @@ const AVATAR_FAMILY_MAP = {
   escobar: ['av7','av8','av9','av10','av11'],
   kingsley:['av81'],
   castelli:['av82'],
-  autres:  [,'av4','av6','av12','av23','av29','av30','av31','av41','av42']
+  castelli:['av83'],
+  autres:  [,'av4','av6','av12','av23','av29','av30','av31','av41','av42', 'av84']
 };
 const AVATAR_FAMILIES = [
   { id:'all',      label:'Tous',     color:'var(--arc)' },
@@ -2212,6 +2218,7 @@ const AVATAR_FAMILIES = [
   { id:'escobar',  label:'Escobar',  color:'#ab0909' },
   { id:'kingsley', label:'Kingsley', color:'#f1c40f' },
   { id:'castelli', label:'Castelli', color:'#64c292' },
+  { id:'foster', label:'Foster', color:'#16a35a' },
   { id:'autres',   label:'Autres',   color:'#95a5a6' }
 ];
 
@@ -2235,9 +2242,9 @@ function _renderAvatarGrid() {
   // Group by family when showing "all"
   let html = '';
   if(_avatarFamilyFilter === 'all') {
-    const families = ['flash','shade','winters','escobar','kingsley', 'castelli','autres'];
-    const famLabels = {flash:'Famille Flash',shade:'Famille Shade',winters:'Famille Winters',escobar:'Famille Escobar',kingsley:'Famille Kingsley', castelli:'Famille Castelli', autres:'Autres'};
-    const famColors = {flash:'#e74c3c',shade:'#9b59b6',winters:'#3498db',escobar:'#e67e22',kingsley:'#f1c40f', castelli:'#64c292', autres:'#95a5a6'};
+    const families = ['flash','shade','winters','escobar','kingsley', 'castelli','foster','autres'];
+    const famLabels = {flash:'Famille Flash',shade:'Famille Shade',winters:'Famille Winters',escobar:'Famille Escobar',kingsley:'Famille Kingsley', castelli:'Famille Castelli', foster:'Famille Foster', autres:'Autres'};
+    const famColors = {flash:'#e74c3c',shade:'#9b59b6',winters:'#3498db',escobar:'#e67e22',kingsley:'#f1c40f', castelli:'#64c292', foster:'#65bb1f', autres:'#95a5a6'};
     for(const fam of families) {
       const famAvatars = PRESET_AVATARS.filter(av=>(AVATAR_FAMILY_MAP[fam]||[]).includes(av.id));
       if(!famAvatars.length) continue;

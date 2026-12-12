@@ -1795,7 +1795,8 @@ const DATA = {
       {num:124,title:'#17 VERSION LIVE: GTA 5 RP – Opération Amazonie : Si je rate mon évasion, je suis mort ! #17',videoId:'PZpmUX0b8kw'},
       {num:125,title:'#16 & 17 VERSION VIDEO: Jake Winters – Opération Amazonie – [Le Film]',videoId:'m3BHgf94O7s'},
       {num:126,title:'GTA 5 RP À ZÉRO ! #18 – (Piégé en Amazonie ! Raven est encore en vie ?)',videoId:'HC4zHBibHC4'},
-      {num:127,title:'GTA 5 RP À ZÉRO ! #19 – (Capturé par Tom Escobar)',videoId:'C51AfbEhH3g', youtubeLink:true},
+      {num:127,title:'GTA 5 RP À ZÉRO ! #19 – (Capturé par Tom Escobar)',videoId:'C51AfbEhH3g'},
+      {num:128,title:'GTA 5 RP - Jake vs Tom : Tout Se Termine Ce Soir ! [Finale]',videoId:'fuKA4ZwxcMw'},
       
       // youtubeLink:true
 
@@ -2240,7 +2241,11 @@ const DATA = {
     ],
     'Saison 5':[
       {num:1,title:'UN GAMIN DE 9 ANS FILS DU COMMISSAIRE DECOUVRE LA FRANCE ! GTAV RP MOD SAISON 5 #1',videoId:'wZovaH8_feg'},
-    ]
+    ],
+    'Saison Inédite 6 ':[
+      {num:1,title:'Un gamin de 8 ans braque Rockstar et vole GTA 6 ! - GTA V RP Exclu',videoId:'bK4SsGm3BRY'},
+    ],
+    
 }, }
       ]
     },
@@ -2285,6 +2290,24 @@ const DATA = {
     'Saison 1':[
         {num:1,title:'J\'ai créé un GTA 5 RP où les PNJ sont vraiment VIVANTS ! #1',videoId:'dW7q-Q1pC7M'},
         {num:2,title:'GTA 5 RP PNJ — J’ai fait confiance au mauvais PNJ… - #2',videoId:'MUjdagJgWW4'},
+        //youtubeLink:true,
+    ]
+}, }
+      ]
+    },
+
+foster: {
+      id:'foster', name:'Foster', color:'#079b27',
+      description:'Sauver sa famille en se sacrifiant, ce sont les valeurs de Kane Foster. Survivra-t-il?',
+      characters:[
+        { id:'kane-foster', name:'Kane Foster', image:'https://ik.imagekit.io/ipromx/images/letigrebl/kane-foster.webp', banner:'https://ik.imagekit.io/ipromx/images/letigrebl/kane-foster-banner.webp',
+          description:'Kane Foster souffre d\'une maladie fictive appelée le syndrome de cendre. Elle provoque une sensation de brûlure intérieure de la tête aux pieds et conduirait à une combustion spontanée au bout de sept jours, sans opération possible en dehors de l\'Inde. Il doit récolter 1M en 7 jours pour survivre. Réussira-t-il?',
+          seasons:{
+    'Saison 1':[
+        {num:1,title:'J\'ai 7 jours pour gagner 1 million… ou je meurs - GTA 5 RP #1',videoId:'GWfveQDO4Yc'},
+        {num:2,title:'J\'aurais jamais dû accepter… (JOUR 2/7) - GTA 5 RP #2',videoId:'OozmPs-qIwI'},
+        {num:3,title:'JE BRAQUE UN DISTRIBUTEUR (il me reste 4 jours à vivre) GTA 5 RP #3',videoId:'SfAiDQFTYwU'},
+        {num:4,title:'Il me reste 3 jours pour trouver 1 million… sinon je meurs (Jour 4/7) GTA 5 RP #4',videoId:'ZtkeNfjGVrM'},
         //youtubeLink:true,
     ]
 }, }
@@ -2431,6 +2454,13 @@ const DATA = {
         {num:2,title:'GTA V SCHOOL RP ! #2 (Le Livre Secret du concierge)',videoId:'kPKtLvGyVC4'},
     ]
 }, },
+{ id:'jason-duval', name:'Jason Duval', image:'https://ik.imagekit.io/ipromx/images/letigrebl/jason-duval', banner:'https://ik.imagekit.io/ipromx/images/letigrebl/jason-duval-banner.webp',
+          description:'Premier roleplay sur GTA VI ! Découvrez l\'aventure de Jason Duval! ', 
+          seasons:{
+    'Saison 1':[
+        {num:1,title:'GTA 6 RP Mécanicien : je retape une Nissan GT-R en épave ! #1',videoId:'AtcR6VnIRVk'},
+    ]
+}, },
       ]
     }
   },
@@ -2446,6 +2476,7 @@ const DATA = {
     { id:'tiktok2',  name:'TikTok Clips',       url:'https://www.tiktok.com/@ipromxclipofficiel',  icon:'fab fa-tiktok',     color:'#69c9d0e4', bg:'rgba(105,201,208,0.08)',   border:'rgba(105,201,208,0.25)',   cta:'Voir les clips',       ctaIcon:'fab fa-tiktok',    stat:'8 640+'   },
     { id:'x',        name:'X (Twitter)',         url:'https://x.com/@iProMxYt',                    icon:'fab fa-x-twitter',  color:'#e7e7e77d', bg:'rgba(255,255,255,0.05)',   border:'rgba(255,255,255,0.15)',   cta:'Suivre',               ctaIcon:'fab fa-x'    },
      { id:'insta',        name:'Instagram',         url:'https://www.instagram.com/ipromx_officiel/',                    icon:'fab fa-instagram',  color:'#ee22817d', bg:'rgba(108, 44, 90, 0.05)',   border:'rgba(148, 12, 132, 0.15)',   cta:'Suivre',               ctaIcon:'fab fa-instagram',  stat:'34,8 K+' },
+    { id:'olloland', name:'Olloland',            url:'https://olloland.fr/',                      icon:'fas fa-gamepad',      color:'#221fda', bg:'rgba(35, 56, 245, 0.08)',    border:'rgba(116, 35, 245, 0.25)',    cta:'Jouer avec la communauté!',  ctaIcon:'fas fa-gamepad' },
     { id:'boutique', name:'Boutique',            url:'https://ipromx.store/',                      icon:'fas fa-store',      color:'#f5a623', bg:'rgba(245,166,35,0.08)',    border:'rgba(245,166,35,0.25)',    cta:'Visiter la boutique',  ctaIcon:'fas fa-shopping-bag' },
     { id:'tebex',    name:'Tebex',               url:'https://ipromx.tebex.io/',                   icon:'fas fa-gamepad',    color:'#00b4d8', bg:'rgba(0,180,216,0.08)',     border:'rgba(0,180,216,0.25)',     cta:'Accéder au Tebex',     ctaIcon:'fas fa-gamepad'      },
     { id:'email', name:'Email — Collaborations professionnelles', url:'mailto:ipromxyoutube@outlook.fr', icon:'fas fa-envelope', color:'#00b894', bg:'rgba(0,184,148,0.08)', border:'rgba(0,184,148,0.25)', cta:'Contacter pour une collaboration', ctaIcon:'fas fa-envelope' },
@@ -2462,12 +2493,12 @@ const DATA = {
       {
         active: true,
         label: 'NOUVEL ÉPISODE',
-        text: '(Jake Winters) : GTA 5 RP À ZÉRO ! #19 – (Capturé par Tom Escobar)',
+        text: '(Kane Foster) : J\'ai 7 jours pour gagner 1 million… ou je meurs - GTA 5 RP #1',
         link: {
-          familyId: 'winters',
-          charId:   'jake-winters',
-          season:   'Saison 4',
-          epNum:    127
+          familyId: 'foster',
+          charId:   'kane-foster',
+          season:   'Saison 1',
+          epNum:    4
         },
         
       },
@@ -2475,12 +2506,38 @@ const DATA = {
       {
         active: true,
         label: 'NOUVEL ÉPISODE',
-        text: '(Enzo Castelli) : GTA 5 RP PNJ - J’ai fait confiance au mauvais PNJ… #2',
+        text: '(Jason Duval) : GTA 6 RP Mécanicien : je retape une Nissan GT-R en épave ! #1',
         link: {
-          familyId: 'castelli',
-          charId:   'enzo-castelli',
+          familyId: 'autres',
+          charId:   'jason-duval',
           season:   'Saison 1',
-          epNum:    2
+          epNum:    1
+        },
+        
+      },
+
+      {
+        active: true,
+        label: 'NOUVEL ÉPISODE',
+        text: '(Jake Winters) : GTA 5 RP - Jake vs Tom : Tout Se Termine Ce Soir ! [Finale]',
+        link: {
+          familyId: 'winters',
+          charId:   'jake-winters',
+          season:   'Saison 4',
+          epNum:    128
+        },
+        
+      },
+
+      {
+        active: true,
+        label: 'NOUVEL ÉPISODE',
+        text: '(Tom Escobar) : Un gamin de 8 ans braque Rockstar et vole GTA 6 ! - GTA V RP Exclu',
+        link: {
+          familyId: 'escobar',
+          charId:   'tom-escobar',
+          season:   'Saison Inédite 6',
+          epNum:    1
         },
         
       },
@@ -2524,6 +2581,11 @@ const DATA = {
   // Ajouter ici tes cinématiques MP4 locales ou YouTube
   cinematics: [
     // Format : { id, title, desc, image (thumbnail), videoId (YouTube) }
+    {
+      title: "GTA 5 RP – JAKE WINTERS VS TOM ESCOBAR | TEASER FINAL",
+      image: "https://ik.imagekit.io/ipromx/images/letigrebl/jake%20vs%20tom.webp",
+      videoId: "D7fGqe4yNIg"
+    },
     {
       title: "GTA 5 RP À ZÉRO ! – Jake Winters : OPÉRATION AMAZONIE (TEASER)",
       image: "https://ik.imagekit.io/ipromx/images/letigrebl/jakeamazonie.webp",
@@ -3084,6 +3146,8 @@ const DATA = {
 
 const HERO_SLIDES=[
   {familyId:'winters',charId:'jake-winters'},
+  {familyId:'foster',charId:'kane-foster'},
+  {familyId:'autres',charId:'jason-duval'},
   {familyId:'castelli',charId:'enzo-castelli'},
   {familyId:'flash',charId:'ned-flash'},
   {familyId:'escobar',charId:'tom-escobar'},
@@ -3094,6 +3158,8 @@ const HERO_SLIDES=[
 
 // Ordre d'affichage dans "Univers" (tel que demandé)
 const CHAR_ORDER = [
+  ['foster','kane-foster'],
+  ['autres','jason-duval'],
   ['castelli','enzo-castelli'],
   ['kingsley','zack-kingsley'],
   ['flash','zayn-flash'],
