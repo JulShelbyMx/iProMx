@@ -2454,7 +2454,7 @@ foster: {
         {num:2,title:'GTA V SCHOOL RP ! #2 (Le Livre Secret du concierge)',videoId:'kPKtLvGyVC4'},
     ]
 }, },
-{ id:'jason-duval', name:'Jason Duval', image:'https://ik.imagekit.io/ipromx/images/letigrebl/jason-duval.webp', banner:'https://ik.imagekit.io/ipromx/images/letigrebl/jason-duval-banner.webp',
+{ id:'jason-duval', name:'Jason Duval', image:'https://ik.imagekit.io/ipromx/images/letigrebl/jason-duval2.webp', banner:'https://ik.imagekit.io/ipromx/images/letigrebl/jason-duval-banner2.webp',
           description:'Premier roleplay sur GTA VI ! Découvrez l\'aventure de Jason Duval! ', 
           seasons:{
     'Saison 1':[
