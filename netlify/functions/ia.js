@@ -281,19 +281,35 @@ async function callOpenRouter(apiKey, messages) {
 }
 
 // ── FIREBASE ADMIN (rate-limit par userId) ────────────────────
+// ── FIREBASE ADMIN (rate-limit par userId) ────────────────────
+const { initializeApp, cert, getApps } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
+
 let _adminDb = null;
+
 function getAdminDb() {
   if (_adminDb) return _adminDb;
+
   try {
-    const admin = require('firebase-admin');
-    if (!admin.apps.length) {
-      const svc = process.env.FIREBASE_ADMIN_KEY;
-      if (!svc) { log.warn('FIREBASE_ADMIN_KEY absente, rate-limit userId désactivé'); return null; }
-      admin.initializeApp({ credential: admin.credential.cert(JSON.parse(svc)) });
+    const svc = process.env.FIREBASE_ADMIN_KEY;
+
+    if (!svc) {
+      log.warn('FIREBASE_ADMIN_KEY absente, rate-limit userId désactivé');
+      return null;
     }
-    _adminDb = admin.firestore();
+
+    if (getApps().length === 0) {
+      initializeApp({
+        credential: cert(JSON.parse(svc)),
+      });
+    }
+
+    _adminDb = getFirestore();
     return _adminDb;
-  } catch(e) { log.warn('Firebase Admin init échoué: ' + e.message); return null; }
+  } catch (e) {
+    log.warn('Firebase Admin init échoué: ' + e.message);
+    return null;
+  }
 }
 
 // Limite : MAX_DAILY_IA messages par userId (ou IP) par fenêtre de 24h
