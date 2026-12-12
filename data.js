@@ -2493,7 +2493,7 @@ foster: {
       {
         active: true,
         label: 'NOUVEL ÉPISODE',
-        text: '(Kane Foster) : J\'ai 7 jours pour gagner 1 million… ou je meurs - GTA 5 RP #1',
+        text: '(Kane Foster) : Il me reste 3 jours pour trouver 1 million… sinon je meurs (Jour 4/7) GTA 5 RP #4',
         link: {
           familyId: 'foster',
           charId:   'kane-foster',
