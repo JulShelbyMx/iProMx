@@ -2207,7 +2207,7 @@ const AVATAR_FAMILY_MAP = {
   escobar: ['av7','av8','av9','av10','av11'],
   kingsley:['av81'],
   castelli:['av82'],
-  castelli:['av83'],
+  foster:['av83'],
   autres:  [,'av4','av6','av12','av23','av29','av30','av31','av41','av42', 'av84']
 };
 const AVATAR_FAMILIES = [
