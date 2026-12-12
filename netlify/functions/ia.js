@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+const { consumeRateLimit } = require('./lib/rate-limit');
 // ZY — Netlify Function · Groq (principal) + OpenRouter (fallback)
 // Optimisation : détection personnage → injection bloc complet uniquement
 
@@ -296,46 +298,25 @@ function getAdminDb() {
 
 // Limite : MAX_DAILY_IA messages par userId (ou IP) par fenêtre de 24h
 const MAX_DAILY_IA = 30;
+const MAX_DAILY_IA_PER_IP = 150; // filet anti-contournement (userId falsifiable) ; large pour ne pas gêner les IP partagées
 const IA_WINDOW    = 24 * 60 * 60 * 1000; // 24h en ms
 
-async function checkUserRateLimit(userId, ip) {
+async function checkUserRateLimit(userId, ip, max = MAX_DAILY_IA, scope = '') {
   const db = getAdminDb();
-  // Clé : userId si disponible, sinon IP
-  const key = userId ? `user_${userId}` : `ip_${ip.replace(/[.:]/g, '_')}`;
-  const docId = `ia_rl_${key}`;
+  if (!db) throw new Error('Firestore indisponible : rate limit IA impossible');
 
-  if (!db) {
-    // Pas de Firestore dispo → on laisse passer (fail open)
-    log.warn('Rate-limit IA: Firestore indisponible, passage autorisé');
-    return { allowed: true };
-  }
-
-  const ref = db.collection('_ia_rate_limits').doc(docId);
-  const now = Date.now();
-
-  try {
-    const result = await db.runTransaction(async (tx) => {
-      const snap = await tx.get(ref);
-      const data = snap.exists ? snap.data() : { count: 0, windowStart: now };
-
-      if (now - data.windowStart > IA_WINDOW) {
-        // Nouvelle fenêtre
-        tx.set(ref, { count: 1, windowStart: now, key, updatedAt: new Date().toISOString() });
-        return { allowed: true, remaining: MAX_DAILY_IA - 1 };
-      }
-      if (data.count >= MAX_DAILY_IA) {
-        const resetIn = Math.ceil((IA_WINDOW - (now - data.windowStart)) / 3600000);
-        return { allowed: false, resetIn };
-      }
-      const admin = require('firebase-admin');
-      tx.update(ref, { count: admin.firestore.FieldValue.increment(1), updatedAt: new Date().toISOString() });
-      return { allowed: true, remaining: MAX_DAILY_IA - data.count - 1 };
-    });
-    return result;
-  } catch(e) {
-    log.warn('Rate-limit IA transaction échouée: ' + e.message);
-    return { allowed: true }; // fail open
-  }
+  const rawKey = scope === 'ipcap'
+    ? `ipcap_${ip}`
+    : (userId ? `user_${userId}` : `ip_${ip}`);
+  const keyHash = crypto.createHash('sha256').update(rawKey).digest('hex').slice(0, 48);
+  return consumeRateLimit({
+    db,
+    collection: '_ia_rate_limits',
+    docId: `ia_rl_${keyHash}`,
+    max,
+    windowMs: IA_WINDOW,
+    metadata: { scope: scope || (userId ? 'user' : 'ip'), keyHash },
+  });
 }
 
 exports.handler = async (event) => {
@@ -358,24 +339,44 @@ exports.handler = async (event) => {
   }
 
   let body;
+  if ((event.body || '').length > 64 * 1024) return { statusCode: 413, headers: CORS, body: JSON.stringify({ error: 'Requête trop volumineuse.' }) };
   try { body = JSON.parse(event.body || '{}'); }
   catch { log.error('Body JSON invalide'); return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Requête invalide.' }) }; }
 
-  const { messages, universeCtx, userId } = body;
-  if (!Array.isArray(messages) || messages.length === 0) {
+  let { messages, universeCtx, userId } = body;
+  // Validation d'entrée (contrat inchangé, bornes ajoutées)
+  if (typeof userId !== 'string' || !/^[\w.@:-]{1,128}$/.test(userId)) userId = null;
+  if (typeof universeCtx !== 'string') universeCtx = '';
+  universeCtx = universeCtx.slice(0, 4000);
+  if (!Array.isArray(messages) || messages.length === 0 || messages.length > 100) {
     log.warn('Messages manquants');
     return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Messages requis.' }) };
   }
+  if (messages.some(m => !m || typeof m !== 'object' || Array.isArray(m) || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string' || m.content.length > 20000)) {
+    return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Format des messages invalide.' }) };
+  }
+  messages = messages.slice(-20);
+  if (!messages.some(message => message.role === 'user')) {
+    return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Au moins un message utilisateur est requis.' }) };
+  }
 
   // ── Rate-limit par userId (lié au compte Firebase, multi-appareils) ──
-  const ip = event.headers?.['x-forwarded-for']?.split(',')[0]?.trim()
-           || event.headers?.['client-ip'] || 'unknown';
-  const rlResult = await checkUserRateLimit(userId || null, ip);
-  if (!rlResult.allowed) {
+  const headers = event.headers || {};
+  const ip = headers['x-nf-client-connection-ip'] || headers['client-ip']
+           || headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown';
+  let rlResult, ipResult;
+  try {
+    rlResult = await checkUserRateLimit(userId || null, ip);
+    ipResult = rlResult.allowed ? await checkUserRateLimit(null, ip, MAX_DAILY_IA_PER_IP, 'ipcap') : rlResult;
+  } catch (error) {
+    log.error('Rate-limit IA indisponible : ' + error.message);
+    return { statusCode: 503, headers: CORS, body: JSON.stringify({ error: 'Service temporairement indisponible. Réessaie dans une minute.' }) };
+  }
+  if (!rlResult.allowed || !ipResult.allowed) {
     log.warn('Rate-limit IA atteint pour: ' + (userId || ip));
     return {
       statusCode: 429, headers: CORS,
-      body: JSON.stringify({ error: `Limite quotidienne atteinte. Réessaie dans ${rlResult.resetIn}h.` }),
+      body: JSON.stringify({ error: `Limite quotidienne atteinte. Réessaie dans ${Math.max(1, Math.ceil((rlResult.resetIn || ipResult.resetIn) / 60))}h.` }),
     };
   }
 

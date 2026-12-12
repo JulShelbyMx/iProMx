@@ -1,14 +1,16 @@
 [build]
+  # Le build versionne chaque .js/.css par hash de contenu (voir scripts/build.mjs)
+  # et ne publie que dist/ : sources, Functions et package.json ne sont plus exposés.
+  command   = "npm run build"
   functions = "netlify/functions"
-  publish   = "."
+  publish   = "dist"
 
 [functions]
   directory    = "netlify/functions"
   node_bundler = "esbuild"
 
-[[scheduled.functions]]
-  name     = "keepalive"
-  schedule = "0 0 */2 * *"
+[functions."keepalive"]
+  schedule = "0 */2 * * *"
 
 # Cinématiques — page lecteur dédiée
 [[redirects]]
@@ -66,15 +68,33 @@
   status = 200
 
 # Headers
+# Toutes les références .js/.css portent ?v=<hash> (garanti par l'audit du build) :
+# l'URL change dès que le contenu change -> cache d'un an sans risque.
 [[headers]]
   for = "/*.js"
   [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/*.css"
   [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Détection de nouvelle version par les onglets ouverts
+[[headers]]
+  for = "/build-info.json"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+# Sécurité (jeu volontairement non bloquant : le site utilise des scripts/handlers inline et des iframes tierces)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    Permissions-Policy     = "camera=(), microphone=(self), geolocation=(), payment=()"
+    Content-Security-Policy = "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'"
+    Strict-Transport-Security = "max-age=31536000"
 
 [[headers]]
   for = "/*.html"
@@ -91,12 +111,12 @@
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400"
 
 [[headers]]
   for = "/fonts/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=86400"
 
 [[headers]]
   for = "/manifest.json"

@@ -158,8 +158,12 @@ const AUTH = {
         const data = await rlRes.json();
         return { ok: false, error: data.error || 'Trop de tentatives. Réessaie plus tard.' };
       }
+      if (!rlRes.ok) {
+        return { ok: false, error: 'La vérification anti-abus est temporairement indisponible. Réessaie dans une minute.' };
+      }
     } catch (e) {
-      console.warn('[iPROMX] Rate limit check failed, proceeding.', e);
+      console.warn('[iPROMX] Rate limit check unavailable; registration stopped.', e);
+      return { ok: false, error: 'Impossible de vérifier les tentatives de création de compte. Réessaie dans une minute.' };
     }
 
     try {

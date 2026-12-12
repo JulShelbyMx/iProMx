@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="styles.css?v=91">
+  <link rel="stylesheet" href="styles.css">
+  <!--IPX:preload styles.css firebase-auth.js data.js app.js ipromx.js-->
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="https://ik.imagekit.io/ipromx/images/logo192.webp?updatedAt=1777902836886">
   <meta name="google-site-verification" content="_yEaPZ6uwnbnq-02Wu6RiQHIdMtXFrVxWffr9to5cdM" />
@@ -219,7 +220,7 @@
 <!-- SEARCH -->
 <div class="search-overlay" id="searchOverlay">
   <div class="search-header">
-    <input class="search-input" id="searchInput" placeholder="Rechercher un personnage, une famille..." autocomplete="off">
+    <input class="search-input" id="searchInput" placeholder="Rechercher un personnage, un épisode, une famille..." aria-label="Recherche" autocomplete="off">
     <button class="search-close-btn" onclick="closeSearch()"><i class="fas fa-times"></i></button>
   </div>
   <div class="search-results" id="searchResults"></div>
@@ -688,24 +689,19 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script>
+// Ordre d'exécution volontairement séquentiel (dépendances) :
+// config Firebase -> firebase-auth -> data -> app -> API YouTube -> ipromx.
+// Les versions sont résolues par IPX.asset() (manifeste généré au build).
 (async () => {
-  const isLocal = ['localhost','127.0.0.1',''].includes(location.hostname) || location.protocol === 'file:';
-  if (!isLocal) {
-    try {
-      const r = await fetch('/.netlify/functions/firebase-config');
-      if (r.ok) { const js = await r.text(); new Function(js)(); }
-    } catch(e) {}
-  }
-  const load = src => new Promise(res => {
-    const s = document.createElement('script');
-    s.src = src; s.onload = res; s.onerror = res;
-    document.body.appendChild(s);
-  });
-  await load('firebase-auth.js?v=91');
-  await load('data.js?v=91');
-  await load('app.js?v=91');
-  await load('https://www.youtube.com/iframe_api');
-  await load('ipromx.js?v=91');
+  await IPX.firebaseConfig();
+  await IPX.sequence([
+    '/firebase-auth.js',
+    '/data.js',
+    '/app.js',
+    'https://www.youtube.com/iframe_api',
+    '/ipromx.js'
+  ]);
+  IPX.watchUpdates();
 })();
 </script>
 

@@ -1,2 +1,7 @@
+node_modules/
+dist/
+dist-dev/
+.env
 .DS_Store
+
 *.log

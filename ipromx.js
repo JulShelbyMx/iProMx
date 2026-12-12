@@ -2373,89 +2373,219 @@ const SEARCH_HISTORY_KEY = 'ipx_search_history';
 const SEARCH_HISTORY_MAX = 5;
 
 function getSearchHistory() {
-  try { const h = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]'); return Array.isArray(h) ? h : []; }
-  catch { return []; }
+  try {
+    const history = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]');
+    return Array.isArray(history) ? history.filter(term => typeof term === 'string').slice(0, SEARCH_HISTORY_MAX) : [];
+  } catch { return []; }
 }
 function addToSearchHistory(term) {
-  term = (term || '').trim();
+  term = String(term || '').trim();
   if (term.length < 2) return;
-  let h = getSearchHistory().filter(t => t.toLowerCase() !== term.toLowerCase());
-  h.unshift(term);
-  h = h.slice(0, SEARCH_HISTORY_MAX);
-  localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(h));
+  try {
+    let history = getSearchHistory().filter(item => item.toLocaleLowerCase() !== term.toLocaleLowerCase());
+    history.unshift(term);
+    localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history.slice(0, SEARCH_HISTORY_MAX)));
+  } catch (error) { console.warn('[iProMx] Historique de recherche indisponible:', error); }
 }
 function clearSearchHistory() {
-  localStorage.removeItem(SEARCH_HISTORY_KEY);
+  try { localStorage.removeItem(SEARCH_HISTORY_KEY); } catch {}
   renderSearchHistory();
-}
-function renderSearchHistory() {
-  const res = $('searchResults'); if (!res) return;
-  const h = getSearchHistory();
-  if (!h.length) { res.innerHTML = ''; return; }
-  res.innerHTML = `
-    <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-      <span style="font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);"><i class="fas fa-clock-rotate-left" style="margin-right:6px;"></i>RECHERCHES RÉCENTES</span>
-      <button onclick="clearSearchHistory()" style="background:none;border:none;color:var(--text-muted);font-family:var(--font-ui);font-size:.72rem;cursor:pointer;text-decoration:underline;">Effacer</button>
-    </div>
-    <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;">
-      ${h.map(term => `<button onclick="applySearchSuggestion('${esc(term)}')" style="padding:7px 14px;border-radius:20px;background:var(--panel2);border:1px solid var(--edge);color:var(--text-dim);font-family:var(--font-ui);font-size:.82rem;cursor:pointer;transition:var(--transition);"
-        onmouseover="this.style.borderColor='var(--arc)';this.style.color='var(--arc)'" onmouseout="this.style.borderColor='var(--edge)';this.style.color='var(--text-dim)'">
-        <i class="fas fa-magnifying-glass" style="margin-right:6px;font-size:.7rem;opacity:.6;"></i>${term}</button>`).join('')}
-    </div>`;
 }
 function applySearchSuggestion(term) {
   const input = $('searchInput');
   if (!input) return;
-  input.value = term;
+  input.value = String(term || '');
   input.dispatchEvent(new Event('input'));
+}
+function renderSearchHistory() {
+  const res = $('searchResults'); if (!res) return;
+  res.replaceChildren();
+  const history = getSearchHistory();
+  if (!history.length) return;
+
+  const header = document.createElement('div');
+  header.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;';
+  const heading = document.createElement('span');
+  heading.style.cssText = 'font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);';
+  heading.textContent = '◷ RECHERCHES RÉCENTES';
+  const clear = document.createElement('button');
+  clear.type = 'button'; clear.textContent = 'Effacer';
+  clear.style.cssText = 'background:none;border:none;color:var(--text-muted);font-family:var(--font-ui);font-size:.72rem;cursor:pointer;text-decoration:underline;';
+  clear.addEventListener('click', clearSearchHistory);
+  header.append(heading, clear);
+
+  const chips = document.createElement('div');
+  chips.style.cssText = 'grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;';
+  for (const term of history) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = term;
+    button.style.cssText = 'padding:7px 14px;border-radius:20px;background:var(--panel2);border:1px solid var(--edge);color:var(--text-dim);font-family:var(--font-ui);font-size:.82rem;cursor:pointer;transition:var(--transition);';
+    button.addEventListener('mouseenter', () => { button.style.borderColor = 'var(--arc)'; button.style.color = 'var(--arc)'; });
+    button.addEventListener('mouseleave', () => { button.style.borderColor = 'var(--edge)'; button.style.color = 'var(--text-dim)'; });
+    button.addEventListener('click', () => applySearchSuggestion(term));
+    chips.appendChild(button);
+  }
+  res.append(header, chips);
 }
 window.clearSearchHistory = clearSearchHistory;
 window.applySearchSuggestion = applySearchSuggestion;
 
+// Normalisation : sans accents, minuscules (« Élodie » == « elodie »)
+const _normSearch = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+// Recherche d'épisodes : tous les mots saisis doivent apparaître dans le titre (ou le n° « ép 3 »)
+function searchEpisodes(chars, q, limit) {
+  const words = q.split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const numberMatch = q.match(/^(?:ep(?:isode)?\s*)#?(\d+)$/i);
+  const requestedNumber = numberMatch ? Number(numberMatch[1]) : null;
+  const out = [];
+  for (const character of chars) {
+    if (!character.seasons) continue;
+    for (const [season, episodes] of Object.entries(character.seasons)) {
+      for (const episode of episodes) {
+        const title = _normSearch(episode.title);
+        const numberHit = requestedNumber !== null && Number(episode.num) === requestedNumber;
+        const titleHit = words.every(word => title.includes(word));
+        if (titleHit || numberHit) {
+          out.push({ fid: character.familyId, cid: character.id, charName: character.name, season,
+            num: episode.num, title: episode.title,
+            score: numberHit ? -2 : (title.includes(q) ? -1 : (title.startsWith(words[0]) ? 0 : 1 + title.indexOf(words[0]))) });
+        }
+      }
+    }
+  }
+  return out.sort((a, b) => a.score - b.score).slice(0, limit);
+}
+
+function appendSearchHighlight(target, value, query) {
+  const text = String(value || '');
+  const normalizedQuery = String(query || '');
+  if (!normalizedQuery) { target.textContent = text; return; }
+  const lower = text.toLocaleLowerCase();
+  const needle = normalizedQuery.toLocaleLowerCase();
+  let from = 0;
+  let index = lower.indexOf(needle, from);
+  while (index !== -1) {
+    target.append(document.createTextNode(text.slice(from, index)));
+    const mark = document.createElement('mark');
+    mark.style.cssText = 'background:rgba(var(--arc-rgb), .3);color:var(--arc);border-radius:2px;padding:0 2px;';
+    mark.textContent = text.slice(index, index + needle.length);
+    target.appendChild(mark);
+    from = index + needle.length;
+    index = lower.indexOf(needle, from);
+  }
+  target.append(document.createTextNode(text.slice(from)));
+}
+
+function makeSearchNavItem(element, onActivate) {
+  element.tabIndex = 0;
+  element.setAttribute('role', 'link');
+  element.dataset.nav = 'true';
+  element.addEventListener('click', onActivate);
+  return element;
+}
+
 function setupSearch() {
   const doSearch = debounce(e => {
     const raw = e.target.value.trim();
-    const res  = $('searchResults'); if (!res) return;
+    const results = $('searchResults'); if (!results) return;
     if (raw.length < 2) { renderSearchHistory(); return; }
-    const q = raw.toLowerCase();
-
-    // Exact name match first, then fuzzy
+    const query = _normSearch(raw);
     const all = getAllChars();
-    const exact   = all.filter(c => c.name.toLowerCase().includes(q));
-    const inexact = all.filter(c => {
-      if (c.name.toLowerCase().includes(q)) return false;
-      return fuzzyScore(c.name, q) > 0.55 || fuzzyScore(c.family?.name||'', q) > 0.7;
+    const exact = all.filter(character => _normSearch(character.name).includes(query));
+    const inexact = all.filter(character => {
+      if (_normSearch(character.name).includes(query)) return false;
+      return fuzzyScore(_normSearch(character.name), query) > 0.55 || fuzzyScore(_normSearch(character.family?.name || ''), query) > 0.7;
     });
-    const combined = [...exact, ...inexact].slice(0, 12);
+    const characters = [...exact, ...inexact].slice(0, 12);
+    const episodes = searchEpisodes(all, query, 8);
+    results.replaceChildren();
 
-    if (!combined.length) {
-      res.innerHTML = '<div class="search-empty" style="grid-column:1/-1"><i class="fas fa-search"></i><p>Aucun résultat pour « ' + raw + ' »</p></div>';
-      return;
+    if (!characters.length && !episodes.length) {
+      const empty = document.createElement('div');
+      empty.className = 'search-empty';
+      const icon = document.createElement('i'); icon.className = 'fas fa-search'; icon.setAttribute('aria-hidden', 'true');
+      const message = document.createElement('p'); message.textContent = `Aucun résultat pour « ${raw} »`;
+      empty.append(icon, message); results.appendChild(empty); return;
     }
 
-    res.innerHTML = combined.map(c => {
-      const eps = getTotalEps(c);
-      const pct = getOverallProgress(c.familyId, c.id);
-      return `<div class="search-result-card" onclick="addToSearchHistory('${esc(raw)}');closeSearch();location.href=ROUTER.charURL('${c.familyId}','${c.id}')">
-        <div class="search-result-thumb lazy-bg" data-bg="${c.image}" style="background-image:url('${c.image}');position:relative;">
-          ${pct>0?`<div class="src-progress"><div class="src-progress-fill" style="width:${pct}%"></div></div>`:''}
-        </div>
-        <div class="search-result-info">
-          <h4>${hlMatch(c.name, raw)}</h4>
-          <p>${c.family?.name||''}</p>
-          ${eps>0?`<span class="src-ep-count">${eps} ép.</span>`:''}
-        </div>
-      </div>`;
-    }).join('');
+    for (const character of characters) {
+      const card = document.createElement('div');
+      card.className = 'search-result-card';
+      makeSearchNavItem(card, () => {
+        addToSearchHistory(raw); closeSearch();
+        location.href = ROUTER.charURL(character.familyId, character.id);
+      });
+      const thumb = document.createElement('div');
+      thumb.className = 'search-result-thumb lazy-bg';
+      thumb.style.position = 'relative';
+      const imageUrl = String(character.image || '');
+      try {
+        const parsed = new URL(imageUrl, location.origin);
+        if (['https:', 'http:'].includes(parsed.protocol)) {
+          thumb.dataset.bg = parsed.href;
+          thumb.style.backgroundImage = `url("${parsed.href.replace(/["\\\n\r]/g, '')}")`;
+        }
+      } catch {}
+      const progress = getOverallProgress(character.familyId, character.id);
+      if (progress > 0) {
+        const bar = document.createElement('div'); bar.className = 'src-progress';
+        const fill = document.createElement('div'); fill.className = 'src-progress-fill';
+        fill.style.width = `${Math.max(0, Math.min(100, progress))}%`;
+        bar.appendChild(fill); thumb.appendChild(bar);
+      }
+      const info = document.createElement('div'); info.className = 'search-result-info';
+      const title = document.createElement('h4'); appendSearchHighlight(title, character.name, raw);
+      const family = document.createElement('p'); family.textContent = character.family?.name || '';
+      info.append(title, family);
+      const episodeCount = getTotalEps(character);
+      if (episodeCount > 0) { const count = document.createElement('span'); count.className = 'src-ep-count'; count.textContent = `${episodeCount} ép.`; info.appendChild(count); }
+      card.append(thumb, info); results.appendChild(card);
+    }
+
+    if (episodes.length) {
+      const heading = document.createElement('div'); heading.className = 'search-section-title';
+      heading.textContent = 'Épisodes'; results.appendChild(heading);
+      for (const episode of episodes) {
+        const row = document.createElement('div'); row.className = 'search-ep-row';
+        makeSearchNavItem(row, () => {
+          addToSearchHistory(raw); closeSearch();
+          location.href = ROUTER.buildURL(episode.fid, episode.cid, episode.season, Number(episode.num));
+        });
+        const tag = document.createElement('span'); tag.className = 'search-ep-tag';
+        tag.textContent = `${episode.season} · ép. ${Number(episode.num)}`;
+        const title = document.createElement('span'); title.className = 'search-ep-title'; title.textContent = episode.title;
+        const character = document.createElement('span'); character.className = 'search-ep-char'; character.textContent = episode.charName;
+        row.append(tag, title, character); results.appendChild(row);
+      }
+    }
   }, 160);
 
   $('searchInput')?.addEventListener('input', doSearch);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeSearch(); closeSettings(); }
+  const resultBox = $('searchResults');
+  $('searchInput')?.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' || event.key === 'Enter') {
+      const first = resultBox?.querySelector('[data-nav]');
+      if (first) { event.preventDefault(); if (event.key === 'Enter') first.click(); else first.focus(); }
+    }
+  });
+  resultBox?.addEventListener('keydown', event => {
+    const items = [...resultBox.querySelectorAll('[data-nav]')];
+    const index = items.indexOf(document.activeElement);
+    if (index < 0) return;
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); items[index].click(); }
+    else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); (items[index + 1] || items[index]).focus(); }
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); (index ? items[index - 1] : $('searchInput')).focus(); }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { closeSearch(); closeSettings(); }
   });
 }
+
 function openSearch() { $('searchOverlay')?.classList.add('open'); $('searchInput')?.focus(); renderSearchHistory(); }
-function closeSearch() { $('searchOverlay')?.classList.remove('open'); const i=$('searchInput');if(i)i.value=''; const r=$('searchResults');if(r)r.innerHTML=''; }
+function closeSearch() { $('searchOverlay')?.classList.remove('open'); const i=$('searchInput');if(i)i.value=''; const r=$('searchResults');if(r)r.replaceChildren(); }
 
 // ── NAV ───────────────────────────────────────────────────────
 function setupNavEvents() {
@@ -3366,11 +3496,7 @@ function fuzzyScore(str, q) {
   while (si < str.length && qi < q.length) { if (str[si] === q[qi]) { score++; qi++; } si++; }
   return qi === q.length ? score / q.length : 0;
 }
-function hlMatch(text, q) {
-  if (!q) return text;
-  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
-  return text.replace(re, '<mark style="background:rgba(var(--arc-rgb), .3);color:var(--arc);border-radius:2px;padding:0 2px;">$1</mark>');
-}
+
 
 // ── STATS PAGE ────────────────────────────────────────────────
 

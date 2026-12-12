@@ -4,8 +4,17 @@
   "dependencies": {
     "axios": "^1.4.0",
     "dotenv": "^16.0.3",
-    "firebase-admin": "^13.7.0",
+    "firebase-admin": "^14.6.0",
     "node-fetch": "^2.6.7",
     "querystring": "^0.2.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --dev && node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node scripts/check.mjs && node test/rate-limit.test.cjs && node test/search.test.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

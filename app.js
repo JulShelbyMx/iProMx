@@ -324,18 +324,9 @@ function appInit(cb) {
   const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
 
   async function run() {
-    if (!isLocal) {
-      try {
-        const r = await fetch('/.netlify/functions/firebase-config');
-        if (r.ok) { const js = await r.text(); new Function(js)(); }
-      } catch {}
-    }
-
-    await new Promise(res => {
-      const s = document.createElement('script');
-      s.src = '/firebase-auth.js?v=91'; s.onload = res; s.onerror = res;
-      document.body.appendChild(s);
-    });
+    await IPX.firebaseConfig();
+    await IPX.script('/firebase-auth.js');
+    IPX.watchUpdates();
 
     if (!isLocal) {
       let loggedIn = false;

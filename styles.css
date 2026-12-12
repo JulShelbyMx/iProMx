@@ -2,8 +2,6 @@
    IPROMX UNIVERSE — IRON MAN × STREAMING PLATFORM
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
-
 /* ===== VARIABLES ===== */
 :root {
   /* Thème par défaut : "Nuit Bleue" (Bleu avec Violet). Ces valeurs sont
@@ -4239,3 +4237,92 @@ body.player-open {
 }
 .history-view-switch-cta-text { font-family: var(--font-body); font-size: .88rem; color: var(--text-dim); }
 .history-view-switch-cta-text strong { color: var(--text); }
+
+/* ============================================================
+   COUCHE 2026 — progressive enhancement (aucune dépendance JS)
+   S'appuie uniquement sur les variables du thème (--arc, --panel, …)
+   donc suit automatiquement les thèmes et le thème personnalisé.
+   ============================================================ */
+
+:root { color-scheme: dark; scroll-padding-top: 84px; }
+html  { scrollbar-color: var(--arc) transparent; scrollbar-width: thin; }
+
+/* Typographie : titres équilibrés, paragraphes sans veuves */
+h1, h2, h3, .section-title, .section-heading { text-wrap: balance; }
+p, .search-ep-title { text-wrap: pretty; }
+
+/* Accessibilité : focus clavier visible et cohérent avec le thème */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--arc);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+:where(a, button, [role="button"], [role="link"]):not(:disabled) { -webkit-tap-highlight-color: transparent; }
+
+/* Respect de « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Squelette de chargement réutilisable : <div class="skeleton" style="height:180px"> */
+.skeleton {
+  position: relative; overflow: hidden;
+  background: var(--panel2, rgba(255,255,255,.04));
+  border-radius: var(--radius-lg, 12px);
+}
+.skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(var(--arc-rgb), .10) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.4s infinite;
+}
+@keyframes skeleton-shimmer { to { transform: translateX(100%); } }
+
+/* Recherche : épisodes + résultats navigables au clavier */
+.search-section-title {
+  grid-column: 1 / -1; margin-top: 14px;
+  font-family: var(--font-display); font-size: .62rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted);
+}
+.search-section-title i { margin-right: 6px; color: var(--arc); }
+.search-ep-row {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+  padding: 10px 14px; cursor: pointer;
+  background: var(--panel2); border: 1px solid var(--edge); border-radius: 10px;
+  transition: border-color .15s, transform .15s, background .15s;
+}
+.search-ep-row:hover, .search-ep-row:focus-visible { border-color: var(--arc); background: rgba(var(--arc-rgb), .08); outline: none; transform: translateX(3px); }
+.search-ep-tag   { font-family: var(--font-display); font-size: .58rem; letter-spacing: 1px; color: var(--arc); white-space: nowrap; text-transform: uppercase; }
+.search-ep-title { font-size: .85rem; color: var(--text); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.search-ep-char  { font-size: .72rem; color: var(--text-muted); white-space: nowrap; }
+.search-result-card:focus-visible { border-color: var(--arc); box-shadow: var(--shadow-arc); outline: none; transform: translateY(-3px); }
+@media (max-width: 600px) {
+  .search-ep-row  { grid-template-columns: 1fr; gap: 4px; }
+  .search-ep-char { white-space: normal; }
+}
+
+/* Bandeau « nouvelle version disponible » (runtime IPX) */
+.ipx-update {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 99999;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px);
+  padding: 10px 12px 10px 16px;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--arc); border-radius: 999px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(var(--arc-rgb), .15);
+  font: 500 .8rem var(--font-ui, system-ui, sans-serif);
+  animation: ipx-update-in .35s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.ipx-update button {
+  font: 700 .72rem var(--font-display, inherit); letter-spacing: .5px; cursor: pointer;
+  padding: 7px 14px; border-radius: 999px; border: 0;
+  background: var(--arc); color: #05080d;
+}
+.ipx-update .ipx-update-x { background: transparent; color: var(--text-muted); padding: 4px 8px; font-size: 1rem; }
+@keyframes ipx-update-in { from { opacity: 0; transform: translate(-50%, 16px); } }
