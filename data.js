@@ -2242,7 +2242,7 @@ const DATA = {
     'Saison 5':[
       {num:1,title:'UN GAMIN DE 9 ANS FILS DU COMMISSAIRE DECOUVRE LA FRANCE ! GTAV RP MOD SAISON 5 #1',videoId:'wZovaH8_feg'},
     ],
-    'Saison Inédite 6 ':[
+    'Saison Inédite 6':[
       {num:1,title:'Un gamin de 8 ans braque Rockstar et vole GTA 6 ! - GTA V RP Exclu',videoId:'bK4SsGm3BRY'},
     ],
     
