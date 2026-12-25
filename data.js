@@ -2308,6 +2308,9 @@ foster: {
         {num:2,title:'J\'aurais jamais dû accepter… (JOUR 2/7) - GTA 5 RP #2',videoId:'OozmPs-qIwI'},
         {num:3,title:'JE BRAQUE UN DISTRIBUTEUR (il me reste 4 jours à vivre) GTA 5 RP #3',videoId:'SfAiDQFTYwU'},
         {num:4,title:'Il me reste 3 jours pour trouver 1 million… sinon je meurs (Jour 4/7) GTA 5 RP #4',videoId:'ZtkeNfjGVrM'},
+        {num:5,title:'ILS CACHAIENT TOUT… (la vérité sur Kane) GTA 5 RP #5',videoId:'MGpuTLlImJc'},
+        {num:6,title:'KANE, le dernier jour : le sang des Flash | Film GTA 5 RP',videoId:'O3B1i3fiO4E'},
+
         //youtubeLink:true,
     ]
 }, }
@@ -2493,12 +2496,12 @@ foster: {
       {
         active: true,
         label: 'NOUVEL ÉPISODE',
-        text: '(Kane Foster) : Il me reste 3 jours pour trouver 1 million… sinon je meurs (Jour 4/7) GTA 5 RP #4',
+        text: '(Kane Foster) : KANE, le dernier jour : le sang des Flash | Film GTA 5 RP',
         link: {
           familyId: 'foster',
           charId:   'kane-foster',
           season:   'Saison 1',
-          epNum:    4
+          epNum:    6
         },
         
       },
@@ -2549,8 +2552,8 @@ foster: {
       label: 'RAPPEL D\'ANCIENNES NOUVEAUTÉS',
       texts: [
         '✔ Fiches Personnages (Flash & Shade) : Directement séparées en 3 onglets : STREAMING 🎞️, LORE 📖 et GÉNÉALOGIE 🌳.',
-        '✔ Exploration : Suivi de progression par chapitre sur le Lore + Arbres généalogiques dispos.',
-        '✔ Nouveaux Contenus : Galerie d\'images des personnages + catégorie "Créateur de l\'Univers".',
+        '✔ Nouveaux thèmes disponibles !.',
+        '✔ Nouveaux Contenus : Galerie d\'images des personnages.',
         '✔ Bonus : Choix de l\'avatar (avatar → paramètres → ✏️) + arrivée de l\'IA "ZY" (focus Famille FLASH). ',
       ]
       // Possibilité d'ajouter : externalUrl: 'https://...', externalLabel: 'Voir'
@@ -2566,14 +2569,12 @@ foster: {
   // pour que le modal réapparaisse pour tout le monde.
  updateModal: {
   active: true,
-  version: '1.16.0',
+  version: '1.17.0',
   label: 'DERNIÈRE MISE À JOUR',
   texts: [
-    '✔ Design : Thème "🔵 Bleu avec Violet", thèmes perso et nav ajustable.',
-    '✔ Mode Invité : Paramètres et avatars aléatoires accessibles.',
-    '✔ Contenus : Section Mappings + refonte visuelle "Réseaux" et "Créateur".',
-    '✔ IA ZY : Mode vocal (bêta) et interactions dynamiques.',
-    '⌛ Audio (Lore) : En cours d\'implantation (dispo : David, John et Ken FLASH).'
+    '✔ Patch : Correction d\'un bug d\'inscription sur le site. ',
+    '✔ Nouveaux personnages ajoutés : Enzo CASTELLI, Jason DUVAL, Kane FOSTER !',
+    '⌛ Audio (Lore) : A venir : Aaron FLASH, David JR Flash, Damon FLASH'
   ]
 },
 
@@ -2581,6 +2582,11 @@ foster: {
   // Ajouter ici tes cinématiques MP4 locales ou YouTube
   cinematics: [
     // Format : { id, title, desc, image (thumbnail), videoId (YouTube) }
+    {
+      title: "KANE : L'APPEL DES FLASH | TEASER FINALE",
+      image: "https://ik.imagekit.io/ipromx/images/letigrebl/kane-finale.png",
+      videoId: "dpwJhkdglFI"
+    },
     {
       title: "GTA 5 RP – JAKE WINTERS VS TOM ESCOBAR | TEASER FINAL",
       image: "https://ik.imagekit.io/ipromx/images/letigrebl/jake%20vs%20tom.webp",
