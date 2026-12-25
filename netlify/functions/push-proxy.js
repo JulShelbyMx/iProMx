@@ -26,6 +26,8 @@ export default async (request) => {
     }
 
     const headers = {};
+    const requestOrigin = request.headers.get('origin');
+    if (requestOrigin) headers.Origin = requestOrigin;
     if (API_KEY) headers.Authorization = `Bearer ${API_KEY}`;
 
     const options = { method: methods[route], headers };
