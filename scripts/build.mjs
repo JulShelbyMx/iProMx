@@ -113,6 +113,8 @@ if (!DEV) {
   for (const rel of Object.keys(manifest).filter(r => r.endsWith('.js'))) {
     const code = fs.readFileSync(path.join(OUT, rel), 'utf8');
     for (const k of Object.keys(manifest)) {
+      // Le service worker doit conserver une URL stable.
+      if (rel === 'push.js' && k === 'sw.js') continue;
       const lit = new RegExp(`["'\`]/?${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^"'\`]*["'\`]`);
       const m = code.match(lit);
       if (m && !/IPX\.(asset|script|sequence)/.test(code.slice(Math.max(0, m.index - 60), m.index))) problems.push(`${rel}: littéral "${k}" hors IPX.*`);
