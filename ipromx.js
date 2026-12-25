@@ -649,10 +649,10 @@ function renderUniverses(filter='all') {
     return `<a class="card" data-family="${c.familyId}" href="${ROUTER.charURL(c.familyId,c.id)}" style="text-decoration:none;">
       <div class="card-thumb lazy-bg" data-bg="${c.image}" style="background-color:var(--panel2);">
         <div class="card-play-icon"><i class="fas fa-${hasContent(c)?'play':'info-circle'}"></i></div>
-        ${eps>0?`<div class="card-badge">${eps} ÉP.</div>`:c.hasLocalVideo?`<div class="card-badge" style="background:var(--gold);color:#000;">VIDÉO</div>`:c.hasLawBook?`<div class="card-badge" style="background:#9b59b6;">LOIS</div>`:''}
+        ${c.hasLocalVideo&&!eps?`<div class="card-badge" style="background:var(--gold);color:#000;">VIDÉO</div>`:c.hasLawBook?`<div class="card-badge" style="background:#9b59b6;">LOIS</div>`:''}
         ${prog>0?`<div class="card-ring"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${R}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/><circle cx="20" cy="20" r="${R}" fill="none" stroke="${prog>=100?'#2ecc71':'var(--arc)'}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(prog/100*circ).toFixed(1)} ${circ}" transform="rotate(-90 20 20)"/></svg><span class="card-ring-pct">${prog}%</span></div>`:''}
       </div>
-      <div class="card-info"><div class="card-title">${c.name}</div><div class="card-meta">${c.family.name}</div></div>
+      <div class="card-info"><div class="card-title">${c.name}</div><div class="card-meta">${c.family.name}${eps>0?` · ${eps} ép.`:''}</div></div>
     </a>`;
   }).join('');
   setTimeout(()=>{ setupCarousel('universesTrack','univPrev','univNext'); initLazyBg(); },50);
@@ -1413,10 +1413,9 @@ function renderCinematics() {
   if(!items.length){ if(sec) sec.style.display='none'; return; }
   if(sec) sec.style.display='';
   track.innerHTML=items.map((c,i)=>`
-    <div class="card card-cine" onclick="playCinematic(${i})">
+    <div class="card card-cine card-film" onclick="playCinematic(${i})">
       <div class="card-thumb" style="background-image:url('${c.image||''}')">
         <div class="card-play-icon"><i class="fas fa-film"></i></div>
-        <div class="card-badge" style="background:var(--arc-dim);color:var(--arc);border:1px solid rgba(var(--arc-rgb),.4);">CINÉMATIQUE</div>
       </div>
       <div class="card-info"><div class="card-title">${c.title}</div><div class="card-meta">${c.desc||''}</div></div>
     </div>`).join('');
@@ -1433,7 +1432,6 @@ function renderMappings() {
     <div class="card card-cine card-mapping" onclick="playMapping(${i})">
       <div class="card-thumb" style="background-image:url('${m.image||''}')">
         <div class="card-play-icon"><i class="fas fa-play"></i></div>
-        <div class="card-badge" style="background:var(--arc-dim);color:var(--arc);border:1px solid rgba(var(--arc-rgb),.4);"><i class="fas fa-map-location-dot" style="margin-right:4px;"></i>MAPPING</div>
         ${m.price ? `<div class="card-mapping-price">${m.price}</div>` : ''}
       </div>
       <div class="card-info"><div class="card-title">${m.title}</div><div class="card-meta">${m.desc||''}</div></div>

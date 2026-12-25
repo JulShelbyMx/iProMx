@@ -1045,15 +1045,14 @@ function renderEps(fid,cid,season){
     return `<a class="ep-card${done?' watched':''}" href="${url}">
       <div class="ep-thumb lazy-bg" data-bg="${thumb}">
         <div class="ep-play"><i class="fas fa-play"></i></div>
-        <div class="ep-num">ÉP. ${ep.num}</div>
         ${done?'<div class="ep-done"><i class="fas fa-check"></i></div>':''}
         ${isNew&&!done?'<div class="ep-new">NOUVEAU</div>':''}
         ${ep.youtubeLink?'<div style="position:absolute;bottom:7px;right:7px;background:rgba(255,0,0,.85);color:white;font-family:var(--font-display);font-size:.44rem;font-weight:700;letter-spacing:1px;padding:2px 6px;border-radius:3px;z-index:2;"><i class=\'fab fa-youtube\'></i> YT</div>':''}
         ${prog>0&&!done?`<div class="ep-prog"><div class="ep-prog-f" style="width:${prog}%"></div></div>`:''}
       </div>
       <div class="ep-info">
+        <span class="ep-n" title="Épisode ${ep.num}">${ep.num}</span>
         <div class="ep-title">${ep.title}</div>
-        <div class="ep-meta">${season} · Épisode ${ep.num}</div>
         ${stars>0?`<div class="ep-stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div>`:''}
       </div>
     </a>`;
