@@ -305,7 +305,7 @@ function _setLiveSection(status, data) {
     if(subtitle) subtitle.innerHTML = chanTitle
       ? `Dernier titre de live : <strong>${chanTitle}</strong>`
       : `Retrouvez iProMx sur <strong>Twitch</strong> pour les prochains lives.`;
-    if(statVal) statVal.textContent    = '🔴 HORS LIGNE';
+    if(statVal) statVal.textContent    = 'HORS LIGNE';
     if(statLabel) statLabel.textContent = '';
     // Date du dernier live
     if(data?.lastLive) {
@@ -323,7 +323,7 @@ function _setLiveSection(status, data) {
     if(dot) { dot.style.background='#e67e22'; dot.style.boxShadow='none'; dot.style.animation='none'; }
     if(titleText) titleText.textContent = 'iProMx sur Twitch';
     if(subtitle) subtitle.innerHTML     = `Retrouvez <strong>iProMx</strong> en direct sur Twitch.`;
-    if(statVal) statVal.textContent     = '⚠️ INCONNU';
+    if(statVal) statVal.textContent     = '';
     if(statLabel) statLabel.textContent = '';
     if(statDate) statDate.style.display = 'none';
     if(btnText) btnText.textContent     = 'Voir sur Twitch';
@@ -741,52 +741,35 @@ function renderNotification() {
 
   let html = '';
 
-  const buildNotifHtml = (n, type) => {
-    if (!n || !n.active) return '';
-    
-    let actionBtn = '';
-    // Logique spécifique : seul le bloc 'episode' affiche le bouton lecture
-    if (type === 'episode' && n.link) {
-      const char = getChar(n.link.familyId, n.link.charId);
-      const eps  = char?.seasons?.[n.link.season] || [];
-      const epIdx = eps.findIndex(e => e.num === n.link.epNum);
-      
-      if (epIdx >= 0) {
-        actionBtn = `<button onclick="playEp('${n.link.familyId}','${n.link.charId}','${esc(n.link.season)}',${epIdx})"
-          style="flex-shrink:0;padding:9px 20px;background:linear-gradient(135deg,var(--iron),var(--iron-bright));
-                 border:none;border-radius:var(--radius);color:white;font-family:var(--font-display);
-                 font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;
-                 box-shadow:0 3px 12px var(--iron-glow);white-space:nowrap;transition:all .2s;">
-          <i class="fas fa-play"></i> Regarder
-        </button>`;
-      }
-    }
-
-    const labelColor = type === 'episode' ? 'var(--iron-bright)' : 'var(--arc)';
-    const borderColor = type === 'episode' ? 'rgba(231,76,60,0.3)' : 'rgba(var(--arc-rgb), 0.25)';
-    const bgGradient = type === 'episode' 
-       ? 'linear-gradient(135deg,rgba(231,76,60,0.1),rgba(192,57,43,0.05))'
-       : 'linear-gradient(135deg,rgba(var(--arc-rgb), 0.08),rgba(231,76,60,0.04))';
-
-    return `
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;
-                  background:${bgGradient};border:1px solid ${borderColor};
-                  border-left:3px solid ${labelColor};border-radius:var(--radius);position:relative;">
-        <span style="flex-shrink:0;padding:3px 10px;background:${labelColor};color:var(--void);
-                     font-family:var(--font-display);font-size:.55rem;font-weight:900;
-                     letter-spacing:2px;border-radius:3px;text-transform:uppercase;">${n.label||'INFO'}</span>
-        <span style="flex:1;font-family:var(--font-body);font-size:.95rem;color:var(--text-dim);min-width:150px;line-height:1.5;">
-          ${Array.isArray(n.texts) ? n.texts.join('<br>') : (n.text || n.texts)}
-        </span>
-        ${actionBtn}
-      </div>`;
+  // Bouton lecture d'une notif épisode (vide si le lien ne correspond à aucun épisode).
+  const playButton = n => {
+    if (!n.link) return '';
+    const eps = getChar(n.link.familyId, n.link.charId)?.seasons?.[n.link.season] || [];
+    const i = eps.findIndex(e => e.num === n.link.epNum);
+    if (i < 0) return '';
+    return `<button class="news-play" onclick="playEp('${n.link.familyId}','${n.link.charId}','${esc(n.link.season)}',${i})"><i class="fas fa-play"></i> Regarder</button>`;
   };
+  const textOf = n => Array.isArray(n.texts) ? n.texts.join('<br>') : (n.text || n.texts || '');
 
   // notifications.episode peut être UN objet (ancien format, toujours supporté)
   // ou UN TABLEAU d'objets pour afficher plusieurs notifs "nouvel épisode" à la fois.
-  const episodeList = Array.isArray(notifs.episode) ? notifs.episode : (notifs.episode ? [notifs.episode] : []);
-  html += episodeList.map(n => buildNotifHtml(n, 'episode')).join('');
-  html += buildNotifHtml(notifs.update, 'update');
+  const episodes = (Array.isArray(notifs.episode) ? notifs.episode : [notifs.episode]).filter(n => n && n.active);
+  if (episodes.length) {
+    // Libellé identique partout : une seule fois en tête de liste.
+    const shared = episodes.every(n => n.label === episodes[0].label) ? (episodes[0].label || 'Nouvel épisode') : '';
+    const heading = shared && episodes.length > 1 ? 'Nouveaux épisodes' : shared;
+    html += `<div class="news">${heading ? `<h3 class="news-head">${heading}</h3>` : ''}` + episodes.map(n => {
+      // "(Kane Foster) : Titre" -> nom du personnage au-dessus du titre.
+      const m = /^\(([^)]+)\)\s*:\s*(.+)$/s.exec(textOf(n));
+      const kicker = [shared ? '' : n.label, m?.[1]].filter(Boolean).join(' · ');
+      return `<div class="news-row"><div class="news-text">${kicker ? `<span class="news-who">${kicker}</span>` : ''}<span class="news-title">${m ? m[2] : textOf(n)}</span></div>${playButton(n)}</div>`;
+    }).join('') + '</div>';
+  }
+
+  const up = notifs.update;
+  if (up && up.active) {
+    html += `<div class="news news-recap"><h3 class="news-head">${up.label || 'Info'}</h3><p>${textOf(up)}</p></div>`;
+  }
 
   if (html) {
     inner.innerHTML = html;
@@ -829,9 +812,9 @@ function renderUpdateModal(n) {
     <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:26px;">
       ${items.map(t => `<div style="font-family:var(--font-body);font-size:.92rem;color:var(--text-dim);line-height:1.6;">${escHtml(t)}</div>`).join('')}
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <button class="live-btn" onclick="closeUpdateModal()"><i class="fas fa-check"></i> Fermer</button>
-      <button onclick="dismissUpdateModal('${esc(n.version)}')" style="background:none;border:1px solid var(--edge2);border-radius:var(--radius);color:var(--text-muted);font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:12px 20px;cursor:pointer;transition:var(--transition);" onmouseover="this.style.borderColor='var(--arc)';this.style.color='var(--arc)'" onmouseout="this.style.borderColor='var(--edge2)';this.style.color='var(--text-muted)'">Ne plus voir jusqu'à la prochaine mise à jour</button>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="closeUpdateModal()">Fermer</button>
+      <button class="modal-later" onclick="dismissUpdateModal('${esc(n.version)}')">Ne plus voir jusqu'à la prochaine mise à jour</button>
     </div>`;
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';

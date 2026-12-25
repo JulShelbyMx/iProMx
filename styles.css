@@ -4326,3 +4326,72 @@ p, .search-ep-title { text-wrap: pretty; }
 }
 .ipx-update .ipx-update-x { background: transparent; color: var(--text-muted); padding: 4px 8px; font-size: 1rem; }
 @keyframes ipx-update-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+
+/* ============================================================
+   FINITION — typographie, proportions, halos, interactions
+   ============================================================ */
+
+/* Halos : on garde la signature (logo, bouton principal), en plus discret */
+.auth-logo-img { width: 64px; height: 64px; animation: none; filter: drop-shadow(0 0 10px rgba(var(--arc-rgb), .35)); }
+.auth-logo-text { text-shadow: 0 0 10px rgba(var(--arc-rgb), .3); margin-right: -5px; }
+.auth-logo-sub { color: var(--text-dim); font-size: .72rem; margin-top: 6px; }
+.auth-card { box-shadow: 0 18px 48px rgba(0,0,0,.45); }
+.btn-primary, .auth-btn-main, .live-btn { box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.btn-primary:hover, .auth-btn-main:hover, .live-btn:hover { transform: none; filter: brightness(1.12); box-shadow: 0 4px 16px rgba(var(--iron-rgb), .35); }
+.btn-primary:active, .auth-btn-main:active, .live-btn:active { filter: brightness(.94); }
+.live-section { box-shadow: none !important; }
+
+/* Connexion : onglets sur une ligne, libellés lisibles */
+.auth-tab { white-space: nowrap; letter-spacing: .8px; padding: 10px 4px; color: var(--text-dim); }
+.auth-tab:hover:not(.active) { color: var(--text); background: rgba(var(--arc-rgb), .08); }
+.auth-tab.active { box-shadow: none; }
+.auth-field label { font-size: .66rem; letter-spacing: 1.2px; }
+.auth-btn-main { letter-spacing: 1.2px; margin-top: 8px; }
+.auth-error { color: #ff9c92; line-height: 1.5; }
+
+/* Nouveautés : une seule liste au lieu d'une pile de cartes identiques */
+.news { background: var(--panel); border: 1px solid var(--edge2); border-radius: var(--radius); }
+.news-head { font-family: var(--font-display); font-size: .82rem; font-weight: 700; color: var(--text); padding: 14px 20px; border-bottom: 1px solid var(--edge2); }
+.news:not(.news-recap) .news-head { box-shadow: inset 3px 0 0 var(--iron-bright); }
+.news-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; transition: background .15s; }
+.news-row + .news-row { border-top: 1px solid var(--edge2); }
+.news-row:hover { background: rgba(var(--arc-rgb), .05); }
+.news-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.news-who { font-family: var(--font-display); font-size: .72rem; font-weight: 600; color: var(--arc); }
+.news-title { font-size: .92rem; line-height: 1.45; color: var(--text); text-wrap: pretty; }
+.news-play { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px; cursor: pointer;
+  background: transparent; border: 1px solid rgba(var(--iron-rgb), .7); border-radius: var(--radius); color: var(--text);
+  font-family: var(--font-display); font-size: .72rem; font-weight: 600; transition: background .15s, border-color .15s; }
+.news-play:hover { background: var(--iron); border-color: var(--iron); }
+.news-recap p { padding: 14px 20px; font-size: .88rem; line-height: 1.8; color: var(--text-dim); }
+.news-recap .news-head { box-shadow: inset 3px 0 0 var(--arc); }
+
+#liveStatStatus:has(#liveStatVal:empty) { display: none; }
+
+/* Modale de mise à jour : actions alignées */
+.modal-actions { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; }
+.modal-later { background: none; border: 0; padding: 8px 0; cursor: pointer; font: 500 .8rem var(--font-body); color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; }
+.modal-later:hover { color: var(--arc); }
+
+/* Titres d'épisodes : deux lignes au lieu d'être coupés */
+.ep-card .card-title, .card-cine .card-title, .ep-title {
+  white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .news-head, .news-row, .news-recap p { padding-left: 14px; padding-right: 14px; }
+  .news-play { width: 36px; padding: 0; justify-content: center; font-size: 0; }
+  .news-play i { font-size: .72rem; }
+  /* Héros : actions principales côte à côte, boutons ronds alignés */
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr 44px 44px; gap: 8px; }
+  .hero-actions > .btn-primary, .hero-actions > .btn-secondary { justify-content: center; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+  .hero-actions > .btn-icon { width: 44px; height: 44px; align-self: center; }
+}
+
+
+/* Flèches de carrousel : ne dépassent plus de l'écran sur mobile */
+@media (max-width: 600px) { .carousel-btn.next { right: 0; } .carousel-btn.prev { left: 0; } }
+
+/* « Remonter » centré au-dessus de la bulle ZY, sans la toucher */
+body:not(.has-sidenav) #scrollTopBtn { bottom: 100px; right: 36px; }
+@media (max-width: 600px) { body:not(.has-sidenav) #scrollTopBtn { bottom: 100px; right: 38px; } }
