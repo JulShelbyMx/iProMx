@@ -1,11 +1,11 @@
 // iProMx : abonnement Web Push via Cheezivo, sans demande automatique.
 (() => {
-  const server = 'https://notify.138-2-189-208.sslip.io/push/v1';
+  const server = '/.netlify/functions/push-proxy?route='
   const topics = ['ipromx'];
   const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const needsInstall = () => (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone;
   async function api(route, data) {
-    const r = await fetch(server + route, data ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)} : {});
+    const r = await fetch(server + encodeURIComponent(route.replace(/^\//, '')), data ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)} : {});
     if (!r.ok) throw new Error('Serveur de notifications indisponible (' + r.status + ').');
     const result = await r.json();
     if (result.ok === false) throw new Error(result.error || 'Erreur de notification.');
