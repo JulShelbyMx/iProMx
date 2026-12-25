@@ -4535,6 +4535,16 @@ body .empty-state h4 { font: 600 1rem var(--font-display); letter-spacing: 0; te
 body.doc-body { display: flex; flex-direction: column; min-height: 100vh; }
 .doc-header, .doc-footer { padding: 20px clamp(20px, 5vw, 60px); }
 .doc-header { border-bottom: 1px solid var(--edge2); }
+.doc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.doc-header .back-btn {
+  position: static;
+}
 .doc-footer { border-top: 1px solid var(--edge2); }
 .doc-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 900 1rem var(--font-display); letter-spacing: 3px; color: var(--arc); }
 .doc { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
