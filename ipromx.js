@@ -3551,43 +3551,9 @@ installBtn.addEventListener('click', async () => {
     deferredPrompt = null;
     installBtn.style.display = 'none';
 
-    // 2. Demande des notifications OneSignal
-    if (window.OneSignalDeferred) {
-      window.OneSignalDeferred.push(function(OneSignal) {
-        OneSignal.Notifications.requestPermission();
-      });
-    }
+
   }
 });
-
-// ── DETECTION IOS ────────────────────────────────
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
-
-if (isIOS && !isStandalone) {
-  setTimeout(() => {
-    if (typeof toast === 'function') {
-      toast("Installation : Appuyez sur [Partager] puis 'Sur l'écran d'accueil' pour activer les notifications.", "info");
-    }
-  }, 3000);
-}
-
-// REMPLACE TOUT TON BLOC DE FIN PAR CELUI-CI :
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    // On n'enregistre plus le worker OneSignal qui bugue
-    // On laisse le navigateur gérer la PWA normalement
-    navigator.serviceWorker.getRegistrations().then(registrations => {
-      for(let registration of registrations) {
-        registration.unregister(); // Nettoie les anciens workers OneSignal
-      }
-    });
-  });
-}
-
-
-
-
 
 // ============================================================
 //  ZY — Intelligence Artificielle Officielle d'iProMx

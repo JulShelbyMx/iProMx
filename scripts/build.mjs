@@ -29,7 +29,7 @@ const MIN  = !DEV && !process.argv.includes('--no-minify');
 
 const PUBLIC_FILES = new Set([
   'index.html', 'episode.html', 'character.html', 'cinematic.html', 'mapping.html',
-  'app.js', 'data.js', 'firebase-auth.js', 'ipromx.js',
+  'app.js', 'data.js', 'firebase-auth.js', 'ipromx.js', 'push.js', 'sw.js',
   'styles.css', 'player.css', 'manifest.json', 'sitemap.xml', '_redirects',
   'character-history.json', 'well-known/discord',
   '404.html', 'confidentialite.html', 'mentions-legales.html', 'conditions.html', 'robots.txt',
