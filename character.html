@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>iPROMX</title>
+  <title>Personnage · L'Univers d'iProMx</title>
   <meta name="description" content="Découvrez les épisodes sur l'Univers iPROMX.">
   <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="L'Univers d'iProMx">
@@ -11,6 +11,7 @@
   <meta property="og:description" content="Découvre ce personnage et ses épisodes sur l'Univers iPROMX." id="ogDesc">
   <meta property="og:image" content="https://ik.imagekit.io/ipromx/images/logoblanc.webp" id="ogImage">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#040b0e">
   <link rel="icon" href="https://ik.imagekit.io/ipromx/images/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,9 +391,9 @@ function parsePath(){
 function render(route){
   _fid=route.fid; _cid=route.cid;
   const char=getChar(_fid,_cid), u=DATA.universes[_fid];
-  if(!char||!u){location.href='/';return;}
+  if(!char||!u){location.replace('/404.html');return;}
 
-  document.title=char.name;
+  document.title=`${char.name} · L'Univers d'iProMx`;
   document.querySelector('meta[name=description]').content=(char.description||'').slice(0,160);
   syncOG({ title: `${char.name} | iPROMX`, desc: (char.description||'Découvre ce personnage sur l\'Univers iPROMX.').slice(0,160), image: char.banner||u.banner||char.image });
 
@@ -1030,10 +1031,7 @@ function renderEps(fid,cid,season){
   const eps=char?.seasons?.[season]||[];
   const grid=document.getElementById('epGrid');if(!grid)return;
   if(!eps.length){
-    grid.innerHTML=`<div style="grid-column:1/-1;display:flex;flex-direction:column;align-items:center;padding:56px 20px;gap:12px;color:var(--text-muted);">
-      <i class="fas fa-clock" style="font-size:2rem;opacity:.3;"></i>
-      <h4 style="font-family:var(--font-display);font-size:.76rem;letter-spacing:3px;color:var(--text-dim);">BIENTÔT DISPONIBLE</h4>
-    </div>`;return;
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1;"><h4>Bientôt disponible</h4><p>Les épisodes de cette saison ne sont pas encore en ligne.</p></div>`;return;
   }
   grid.innerHTML=eps.map(ep=>{
     const prog=typeof DB!=='undefined'?DB.getProgress(fid,cid,season,ep.num).pct:0;
@@ -1077,7 +1075,7 @@ window.shareChar=shareChar;
 
 appInit(()=>{
   const route=parsePath();
-  if(route.view!=='character'&&route.view!=='episode'){location.href='/';return;}
+  if(route.view!=='character'&&route.view!=='episode'){location.replace('/404.html');return;}
   render(route);
 });
 

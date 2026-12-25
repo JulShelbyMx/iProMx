@@ -11,6 +11,7 @@
   <meta property="og:description" content="Regarder cet épisode sur l'univers iPROMX." id="ogDesc">
   <meta property="og:image" content="https://ik.imagekit.io/ipromx/images/logoblanc.webp" id="ogImage">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#040b0e">
   <link rel="icon" href="https://ik.imagekit.io/ipromx/images/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,7 +246,7 @@ function parsePath(){
 function render(route){
   _fid=route.fid;_cid=route.cid;_season=route.season;
   _char=getChar(_fid,_cid);_u=DATA.universes[_fid];
-  if(!_char||!_u){location.href='/';return;}
+  if(!_char||!_u){location.replace('/404.html');return;}
 
   _eps=_char.seasons?.[_season]||[];
   _epIdx=_eps.findIndex(e=>e.num===route.epNum);
@@ -563,7 +564,7 @@ window.addEventListener('beforeunload',saveProgress);
 
 appInit(()=>{
   const route=parsePath();
-  if(route.view!=='episode'){location.href='/';return;}
+  if(route.view!=='episode'){location.replace('/404.html');return;}
   const yt=document.createElement('script');
   yt.src='https://www.youtube.com/iframe_api';
   document.head.appendChild(yt);

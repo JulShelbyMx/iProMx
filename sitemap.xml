@@ -6,4 +6,13 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://ipromx.netlify.app/confidentialite</loc>
+  </url>
+  <url>
+    <loc>https://ipromx.netlify.app/mentions-legales</loc>
+  </url>
+  <url>
+    <loc>https://ipromx.netlify.app/conditions</loc>
+  </url>
 </urlset>

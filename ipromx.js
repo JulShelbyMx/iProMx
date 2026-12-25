@@ -86,7 +86,7 @@ function setupAuthListeners() {
     const btn=e.target.querySelector('button[type=submit]');
     if(btn){ btn.disabled=true; btn.textContent='Création...'; }
     const res=await AUTH.register($('regUsername').value,$('regEmail').value,pw);
-    if(btn){ btn.disabled=false; btn.innerHTML='<i class="fas fa-user-plus"></i> Créer mon compte'; }
+    if(btn){ btn.disabled=false; btn.textContent='Créer mon compte'; }
     if(!res.ok) return showErr(res.error);
     showOk('Compte créé !'); setTimeout(()=>{hideAuth();initApp();},700);
   });
@@ -96,7 +96,7 @@ function setupAuthListeners() {
     const btn=e.target.querySelector('button[type=submit]');
     if(btn){ btn.disabled=true; btn.textContent='Connexion...'; }
     const res=await AUTH.login($('loginEmail').value,$('loginPassword').value);
-    if(btn){ btn.disabled=false; btn.innerHTML='<i class="fas fa-sign-in-alt"></i> Se connecter'; }
+    if(btn){ btn.disabled=false; btn.textContent='Se connecter'; }
     if(!res.ok) return showErr(res.error);
     hideAuth(); initApp();
   });
@@ -139,7 +139,7 @@ async function submitForgotPassword() {
   const btn = $('forgotForm').querySelector('button.auth-btn-main');
   if(btn){ btn.disabled=true; btn.textContent='Envoi...'; }
   const res = await AUTH.sendPasswordReset(email);
-  if(btn){ btn.disabled=false; btn.innerHTML='<i class="fas fa-paper-plane"></i> Envoyer le lien'; }
+  if(btn){ btn.disabled=false; btn.textContent='Envoyer le lien'; }
   if(!res.ok) return showErr(res.error);
   showOk(`Lien envoyé à ${email} ! Vérifie ta boîte mail.`);
   setTimeout(hideForgotPassword, 3000);
@@ -1593,7 +1593,7 @@ function selectSeason(s,btn) {
 function renderModalEps(fid,cid,season) {
   const eps=getChar(fid,cid)?.seasons?.[season]||[];
   const el=$('seriesEpisodesList'); if(!el) return;
-  if(!eps.length){ el.innerHTML=`<div class="empty-state"><i class="fas fa-clock"></i><h4>Bientôt disponible</h4></div>`; return; }
+  if(!eps.length){ el.innerHTML=`<div class="empty-state"><h4>Bientôt disponible</h4></div>`; return; }
   el.innerHTML=eps.map((ep,i)=>{
     const prog=DB.getProgress(ep.familyId||ep.fid, ep.charId||ep.cid, ep.season, ep.epNum).pct, done=prog>=90;
     return `<div class="episode-item" onclick="playEp('${fid}','${cid}','${esc(season)}',${i})">
@@ -1821,7 +1821,7 @@ let selHist=new Set(), selList=new Set();
 function openHistory() {
   selHist.clear();
   const list=$('manageHistoryList'), hist=DB.getHistory();
-  list.innerHTML=!hist.length?`<div class="empty-state"><i class="fas fa-history"></i><h4>Aucun historique</h4></div>`:
+  list.innerHTML=!hist.length?`<div class="empty-state"><h4>Aucun historique</h4><p>Les épisodes que tu regardes apparaîtront ici.</p></div>`:
     hist.map((h,i)=>{ const c=getChar(h.familyId,h.charId);
       return `<div class="manage-item"><input type="checkbox" id="h${i}" onchange="selHist.has(${i})?selHist.delete(${i}):selHist.add(${i})">
         <label for="h${i}" style="display:flex;align-items:center;gap:12px;flex:1;cursor:pointer;"><img src="${c?.image||''}" alt="">
@@ -1842,7 +1842,7 @@ function closeManageHist() { $('manageHistoryModal')?.classList.remove('open'); 
 function openMyList() {
   selList.clear();
   const list=$('manageListList'), myList=DB.getMyList();
-  list.innerHTML=!myList.length?`<div class="empty-state"><i class="fas fa-star"></i><h4>Liste vide</h4></div>`:
+  list.innerHTML=!myList.length?`<div class="empty-state"><h4>Liste vide</h4><p>Ajoute un personnage depuis sa fiche avec le bouton +.</p></div>`:
     myList.map((item,i)=>{ const c=getChar(item.familyId,item.charId);
       return `<div class="manage-item"><input type="checkbox" id="l${i}" onchange="selList.has(${i})?selList.delete(${i}):selList.add(${i})">
         <label for="l${i}" style="display:flex;align-items:center;gap:12px;flex:1;cursor:pointer;"><img src="${c?.image||''}" alt="">
@@ -2865,7 +2865,7 @@ function switchSeason(fid, cid, season, btn) {
   // 5. Injecter le HTML dans le conteneur
   const listContainer = document.querySelector('.player-episodes-list');
   if (listContainer) {
-    listContainer.innerHTML = epListHtml || `<div class="empty-state"><i class="fas fa-clock"></i><h4>Bientôt disponible</h4></div>`;
+    listContainer.innerHTML = epListHtml || `<div class="empty-state"><h4>Bientôt disponible</h4></div>`;
   }
 }
 

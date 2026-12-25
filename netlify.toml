@@ -62,10 +62,7 @@
 
 # Lore — intégré directement aux onglets des fiches personnages (character.html)
 
-[[redirects]]
-  from   = "/*"
-  to     = "/index.html"
-  status = 200
+# Pas de règle « /* » : une adresse inconnue reçoit 404.html avec un vrai statut 404.
 
 # Headers
 # Toutes les références .js/.css portent ?v=<hash> (garanti par l'audit du build) :

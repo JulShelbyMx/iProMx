@@ -11,6 +11,7 @@
   <meta property="og:description" content="Découvre ce mapping / MLO FiveM GTAV créé par iProMx et disponible à l'achat." id="ogDesc">
   <meta property="og:image" content="https://ik.imagekit.io/ipromx/images/logoblanc.webp" id="ogImage">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#040b0e">
   <link rel="icon" href="https://ik.imagekit.io/ipromx/images/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -408,7 +409,7 @@ function render(route) {
   _idx = route.idx;
 
   if (!_items.length || _idx < 0 || _idx >= _items.length) {
-    location.href = '/'; return;
+    location.replace('/404.html'); return;
   }
 
   const c = _items[_idx];
@@ -586,7 +587,7 @@ window.addEventListener('popstate', () => {
 // ── Boot ──────────────────────────────────────────────────────────
 appInit(() => {
   const route = parsePath();
-  if (route.view !== 'mapping') { location.href = '/'; return; }
+  if (route.view !== 'mapping') { location.replace('/404.html'); return; }
   // Load YouTube IFrame API
   const yt = document.createElement('script');
   yt.src = 'https://www.youtube.com/iframe_api';

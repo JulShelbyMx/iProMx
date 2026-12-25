@@ -32,6 +32,7 @@ const PUBLIC_FILES = new Set([
   'app.js', 'data.js', 'firebase-auth.js', 'ipromx.js',
   'styles.css', 'player.css', 'manifest.json', 'sitemap.xml', '_redirects',
   'character-history.json', 'well-known/discord',
+  '404.html', 'confidentialite.html', 'mentions-legales.html', 'conditions.html', 'robots.txt',
 ]);
 
 const salt = process.env.IPX_SALT || JSON.parse(fs.readFileSync(path.join(ROOT, 'versioning.json'), 'utf8')).salt || '';

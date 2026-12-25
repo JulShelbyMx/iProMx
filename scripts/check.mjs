@@ -27,6 +27,7 @@ const publicFiles = [
   'index.html', 'episode.html', 'character.html', 'cinematic.html', 'mapping.html',
   'app.js', 'data.js', 'firebase-auth.js', 'ipromx.js', 'styles.css', 'player.css',
   'manifest.json', 'sitemap.xml', '_redirects', 'character-history.json', 'well-known/discord',
+  '404.html', 'confidentialite.html', 'mentions-legales.html', 'conditions.html', 'robots.txt',
 ];
 const infoPath = path.join(DIST, 'build-info.json');
 ok(fs.existsSync(infoPath), 'build-info.json absent');

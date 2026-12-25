@@ -4496,3 +4496,55 @@ body .side-card-b { padding: 6px 0; }
 body .live-section { padding-left: 0; padding-right: 0; }
 @media (max-width: 600px) { div:has(> #breadFam) { padding-left: 12px !important; } }
 @media (max-width: 600px) { body #scrollTopBtn { bottom: 100px; right: 38px; } }
+
+/* ============================================================
+   PLATEFORME — fond uni, compte, états, pages d'information
+   ============================================================ */
+body::before { display: none; }
+
+/* Aplats à la place des dégradés et halos décoratifs */
+body :is(.btn-primary, .auth-btn-main, .live-btn, .auth-tab.active, #installApp) { background: var(--iron); }
+body .auth-card { background: var(--panel); box-shadow: none; }
+body .auth-card::before { display: none; }
+body .auth-logo-img, body .footer-brand img { filter: none; animation: none; }
+body .auth-logo-text { text-shadow: none; }
+
+/* Compte */
+body .auth-tabs { grid-template-columns: 1fr 1fr; background: none; border: 0; border-bottom: 1px solid var(--edge2); border-radius: 0; padding: 0; gap: 0; }
+body .auth-tab { border-radius: 0; border-bottom: 2px solid transparent; font-size: .82rem; letter-spacing: 0; text-transform: none; }
+body .auth-tab.active { background: none; color: var(--text); border-bottom-color: var(--arc); }
+body .auth-field label { font-family: var(--font-body); font-size: .82rem; letter-spacing: 0; text-transform: none; color: var(--text-dim); }
+body .auth-btn-main { text-transform: none; letter-spacing: 0; font-size: .86rem; }
+.auth-legal { font-size: .78rem; line-height: 1.5; color: var(--text-muted); text-align: center; }
+.auth-legal a { color: var(--text-dim); text-underline-offset: 3px; }
+.auth-guest { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 18px; text-align: center; }
+.auth-guest button { background: none; border: 0; padding: 8px; cursor: pointer; font: 600 .88rem var(--font-body); color: var(--arc); text-decoration: underline; text-underline-offset: 3px; }
+.auth-guest span { font-size: .76rem; color: var(--text-muted); }
+
+/* États vides : même présentation partout */
+body :is(.empty-state, .content-soon) { padding: 40px 16px; text-align: center; color: var(--text-muted); font: 400 .88rem/1.6 var(--font-body); letter-spacing: 0; text-transform: none; border: 0; background: none; }
+body .empty-state h4 { font: 600 1rem var(--font-display); letter-spacing: 0; text-transform: none; color: var(--text); margin-bottom: 6px; }
+.noscript { padding: 40px 20px; text-align: center; }
+
+/* Footer */
+.footer-links, .doc-footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.footer-links a, .doc-footer a { font-size: .8rem; color: var(--text-dim); text-decoration: none; padding: 4px 0; }
+.footer-links a:hover, .doc-footer a:hover { color: var(--arc); text-decoration: underline; }
+
+/* Pages d'information et 404 */
+body.doc-body { display: flex; flex-direction: column; min-height: 100vh; }
+.doc-header, .doc-footer { padding: 20px clamp(20px, 5vw, 60px); }
+.doc-header { border-bottom: 1px solid var(--edge2); }
+.doc-footer { border-top: 1px solid var(--edge2); }
+.doc-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 900 1rem var(--font-display); letter-spacing: 3px; color: var(--arc); }
+.doc { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+.doc h1 { font: 800 clamp(1.6rem, 4vw, 2.2rem)/1.2 var(--font-display); margin-bottom: 12px; }
+.doc h2 { font: 700 1.05rem var(--font-display); margin: 32px 0 8px; }
+.doc p { color: var(--text-dim); line-height: 1.7; margin-bottom: 12px; }
+.doc a:not(.btn-primary) { color: var(--arc); }
+.doc .doc-date { font-size: .82rem; color: var(--text-muted); }
+.todo { background: none; color: #ffcf66; border-bottom: 1px dashed currentColor; }
+.doc.nf { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.doc .nf-code { font: 900 clamp(5rem, 18vw, 9rem)/1 var(--font-display); color: var(--arc); margin-bottom: 8px; }
+.doc.nf .btn-primary { margin-top: 12px; }
+

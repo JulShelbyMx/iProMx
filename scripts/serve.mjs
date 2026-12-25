@@ -18,7 +18,7 @@ function rewrite(p) {                                   // même ordre que netli
   const seg = p.split('/').filter(Boolean);
   if (seg.length === 4) return '/episode.html';
   if (seg.length === 2) return '/character.html';
-  return '/index.html';
+  return '/404.html';
 }
 
 http.createServer((req, res) => {
@@ -37,7 +37,7 @@ http.createServer((req, res) => {
   }
   const ext = path.extname(file);
   const immutable = /\.(js|css)$/.test(ext) && url.searchParams.has('v');
-  res.writeHead(200, {
+  res.writeHead(p === '/404.html' ? 404 : 200, {
     'Content-Type': TYPES[ext] || 'application/octet-stream',
     'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',
   });

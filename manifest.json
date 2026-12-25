@@ -2,12 +2,12 @@
   "name": "L'univers d'iProMx",
   "short_name": "L'Univers iProMx",
   "description": "L'univers d'iProMx",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#080600",
-  "theme_color": "#f5a624",
+  "background_color": "#040b0e",
+  "theme_color": "#040b0e",
   "icons": [
     {
       "src": "https://ik.imagekit.io/ipromx/images/logo192.webp",
