@@ -2552,7 +2552,7 @@ foster: {
       label: 'RAPPEL D\'ANCIENNES NOUVEAUTÉS',
       texts: [
         '✔ Fiches Personnages (Flash & Shade) : Directement séparées en 3 onglets : STREAMING 🎞️, LORE 📖 et GÉNÉALOGIE 🌳.',
-        '✔ Nouveaux thèmes disponibles !.',
+        '✔ Nouveaux thèmes disponibles !',
         '✔ Nouveaux Contenus : Galerie d\'images des personnages.',
         '✔ Bonus : Choix de l\'avatar (avatar → paramètres → ✏️) + arrivée de l\'IA "ZY" (focus Famille FLASH). ',
       ]
