@@ -4395,3 +4395,33 @@ p, .search-ep-title { text-wrap: pretty; }
 /* « Remonter » centré au-dessus de la bulle ZY, sans la toucher */
 body:not(.has-sidenav) #scrollTopBtn { bottom: 100px; right: 36px; }
 @media (max-width: 600px) { body:not(.has-sidenav) #scrollTopBtn { bottom: 100px; right: 38px; } }
+
+/* ============================================================
+   FINITION 2 — petits textes lisibles, moins de pilules
+   (préfixe body : passe devant les <style> des pages)
+   ============================================================ */
+
+/* Contraste : le texte secondaire passe de ~3:1 à plus de 4,5:1 (WCAG AA) */
+:root { --text-muted: rgba(238, 244, 251, 0.55); }
+
+/* Plancher de 11px et interlettrage resserré sur les petites capitales */
+body :is(.hero-badge, .hero-tag, .card-badge, .card-mapping-price, .creator-badge, .live-text,
+  .char-family-tag, .char-tab, .char-tab-badge, .seas-tab, .ep-num, .side-card-h, .breadcrumb, .breadcrumb *,
+  .player-breadcrumb, .player-breadcrumb *, .player-series-name, .player-char-family, .btn-ep-nav, .btn-ep-nav *,
+  .sidebar-section-title, .player-season-tab, .player-ep-num, .upnext-label, .suggestion-ep, .ep-back-btn *) {
+  font-size: max(11px, .69rem);
+  letter-spacing: .6px;
+}
+/* Les repères de section gardent un peu d'air : c'est la signature du site */
+body :is(.hero-badge, .char-family-tag, .side-card-h, .sidebar-section-title, .player-series-name) { letter-spacing: 1.2px; }
+
+/* Un seul rayon pour les filtres et étiquettes, le même que les boutons */
+body :is(.filter-tab, .seas-tab, .player-season-tab, .hero-badge, .char-family-tag, .char-tab-badge, .card-badge) { border-radius: var(--radius); }
+
+/* Fil d'Ariane et encart personnage : tailles fixées en ligne dans les pages */
+div:has(> #breadFam) { font-size: .69rem !important; letter-spacing: .6px !important; }
+.player-char-text :is(a, span, .player-char-family) { font-size: max(11px, .69rem) !important; letter-spacing: .6px !important; }
+.player-breadcrumb .sep { font-size: 11px; }
+
+/* Héros mobile : les points ne touchent plus les boutons */
+@media (max-width: 480px) { .hero-indicators { bottom: 14px; left: 20px; } }
