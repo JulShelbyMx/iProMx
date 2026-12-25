@@ -1,7 +1,7 @@
 // Le mot de passe réel reste côté serveur (variable Netlify DEV_MODE_PASSWORD).
-const admin = require('firebase-admin');
 const crypto = require('crypto');
 const { consumeRateLimit } = require('./lib/rate-limit');
+const { getDb } = require('./lib/firebase-db');
 
 const MAX_ATTEMPTS = 10;
 const WINDOW = 60 * 60 * 1000;
@@ -11,14 +11,6 @@ function getClientIp(headers = {}) {
     || headers['client-ip']
     || headers['x-forwarded-for']?.split(',')[0]?.trim()
     || 'unknown';
-}
-function getDb() {
-  if (!admin.apps.length) {
-    const raw = process.env.FIREBASE_ADMIN_KEY;
-    if (!raw) throw new Error('FIREBASE_ADMIN_KEY absente');
-    admin.initializeApp({ credential: admin.credential.cert(JSON.parse(raw)) });
-  }
-  return admin.firestore();
 }
 
 exports.handler = async (event) => {
