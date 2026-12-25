@@ -12,7 +12,7 @@
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --dev && node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node scripts/build.mjs && node scripts/check.mjs && node test/rate-limit.test.cjs && node test/search.test.cjs && node test/functions.test.cjs"
+    "test": "node scripts/build.mjs && node scripts/check.mjs && node test/rate-limit.test.cjs && node test/search.test.cjs && node test/functions.test.cjs && node test/register.test.cjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

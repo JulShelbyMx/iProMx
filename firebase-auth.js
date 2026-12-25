@@ -150,6 +150,7 @@ const AUTH = {
 
     const cleanUsername = username.trim();
     if (cleanUsername.length < 2) return { ok: false, error: 'Pseudo trop court (min. 2 caractères).' };
+    if (cleanUsername.length > 30) return { ok: false, error: 'Pseudo trop long (max. 30 caractères).' };
 
     try {
       const rlRes = await fetch('/.netlify/functions/check-register-limit', {
@@ -168,6 +169,8 @@ const AUTH = {
       return { ok: false, error: 'Impossible de vérifier les tentatives de création de compte. Réessaie dans une minute.' };
     }
 
+    // Pendant l'inscription, seul register() crée le profil (pas l'écouteur de session).
+    this._registering = true;
     try {
       const cleanEmail = email.toLowerCase().trim();
       const cred = await _auth.createUserWithEmailAndPassword(cleanEmail, password);
@@ -176,14 +179,21 @@ const AUTH = {
       this._user    = cred.user;
       this._profile = { username: cleanUsername, avatarId: 'av1' };
 
-      await _db.collection('users').doc(cred.user.uid).set({
-        username:  cleanUsername,
-        avatarId:  'av1',
-        email:     cleanEmail,
-        history:   [],
-        myList:    [],
-        createdAt: new Date().toISOString()
-      });
+      const ref = _db.collection('users').doc(cred.user.uid);
+      try {
+        await ref.set({
+          username:  cleanUsername,
+          avatarId:  'av1',
+          email:     cleanEmail,
+          history:   [],
+          myList:    [],
+          createdAt: new Date().toISOString()
+        });
+      } catch (err) {
+        // Profil déjà créé entre-temps (autre onglet) : on ne met à jour que le pseudo.
+        if (!(await ref.get()).exists) throw err;
+        await ref.set({ username: cleanUsername }, { merge: true });
+      }
 
       DB._setData([], []);
       DB._loadProgress({});
@@ -191,6 +201,8 @@ const AUTH = {
       return { ok: true, user: this.getCurrentUser() };
     } catch (e) {
       return { ok: false, error: this._err(e.code) };
+    } finally {
+      this._registering = false;
     }
   },
 
@@ -215,6 +227,7 @@ const AUTH = {
       const timer = setTimeout(() => resolve(!!localStorage.getItem('ipx_uid')), 3000);
       _auth.onAuthStateChanged(async user => {
         clearTimeout(timer);
+        if (this._registering) return;
         if (user?.uid) {
           this._user = user;
           try {
