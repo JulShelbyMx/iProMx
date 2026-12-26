@@ -21,6 +21,25 @@
     const reg = await navigator.serviceWorker.getRegistration('/');
     return reg ? reg.pushManager.getSubscription() : null;
   }
+  function deviceInfo() {
+    const ua = navigator.userAgent;
+    const ios = /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const os = ios ? (/iPad/.test(ua) || navigator.platform === 'MacIntel' ? 'iPadOS' : 'iOS')
+      : /Android/.test(ua) ? 'Android'
+      : /Windows/.test(ua) ? 'Windows'
+      : /Mac OS/.test(ua) ? 'macOS'
+      : /Linux/.test(ua) ? 'Linux' : 'Inconnu';
+
+    const browser = /Edg|EdgiOS|EdgA/.test(ua) ? 'Edge'
+      : /OPR|Opera/.test(ua) ? 'Opera'
+      : /Firefox|FxiOS/.test(ua) ? 'Firefox'
+      : /Chrome|CriOS/.test(ua) ? 'Chrome'
+      : /Safari/.test(ua) ? 'Safari' : 'Inconnu';
+
+    return { os, browser };
+  }
   async function subscribe() {
     if (!supported() || needsInstall()) throw new Error('Installez l’application pour activer les notifications.');
     const permission = await Notification.requestPermission();
@@ -32,7 +51,7 @@
     const key = vapid.publicKey || vapid.public_key || vapid.key || vapid.vapidPublicKey;
     if (!key) throw new Error('Clé publique absente de la réponse du serveur.');
     const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:keyBytes(key)});
-    await api('/subscribe', {subscription:sub.toJSON(), topics});
+    await api('/subscribe', {subscription:sub.toJSON(), topics, device:deviceInfo()});
   }
   async function unsubscribe() {
     const sub = await current();
@@ -49,7 +68,15 @@
     if (!supported() || Notification.permission === 'denied') return;
     try {
       if (Number(localStorage.getItem('ipxPushRemindAt') || 0) > Date.now()) return;
-      if (await current()) return;
+      const existing = await current();
+      if (existing) {
+        await api('/subscribe', {
+          subscription: existing.toJSON(),
+          topics,
+          device: deviceInfo()
+        });
+        return;
+      }
     } catch { return; }
     const dialog = document.createElement('dialog');
     dialog.id = 'ipxPushPrompt';
