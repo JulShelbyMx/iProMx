@@ -2569,10 +2569,11 @@ foster: {
   // pour que le modal réapparaisse pour tout le monde.
  updateModal: {
   active: true,
-  version: '1.17.0',
+  version: '1.18.0'
   label: 'DERNIÈRE MISE À JOUR',
   texts: [
-    '✔ Patch : Correction d\'un bug d\'inscription sur le site. ',
+    '✔ Patch : Correction d\'un bug d\'inscription sur le site ',
+    '✔ NOUVEAUTÉ : AJOUT D\UN RÉEL SYSTÈME DE NOTIFICATION : Activez les pour être à jour ! ',
     '✔ Nouveaux personnages ajoutés : Enzo CASTELLI, Jason DUVAL, Kane FOSTER !',
     '⌛ Audio (Lore) : A venir : Aaron FLASH, David JR Flash, Damon FLASH'
   ]
