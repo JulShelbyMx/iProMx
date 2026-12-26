@@ -2569,7 +2569,7 @@ foster: {
   // pour que le modal réapparaisse pour tout le monde.
  updateModal: {
   active: true,
-  version: '1.18.0'
+  version: '1.18.0',
   label: 'DERNIÈRE MISE À JOUR',
   texts: [
     '✔ Patch : Correction d\'un bug d\'inscription sur le site ',
