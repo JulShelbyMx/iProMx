@@ -2573,7 +2573,7 @@ foster: {
   label: 'DERNIÈRE MISE À JOUR',
   texts: [
     '✔ Patch : Correction d\'un bug d\'inscription sur le site ',
-    '✔ NOUVEAUTÉ : AJOUT D\UN RÉEL SYSTÈME DE NOTIFICATION : Activez les pour être à jour ! ',
+    '✔ NOUVEAUTÉ : AJOUT D\'UN RÉEL SYSTÈME DE NOTIFICATION : Activez les pour être à jour ! ',
     '✔ Nouveaux personnages ajoutés : Enzo CASTELLI, Jason DUVAL, Kane FOSTER !',
     '⌛ Audio (Lore) : A venir : Aaron FLASH, David JR Flash, Damon FLASH'
   ]
