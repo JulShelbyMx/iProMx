@@ -18,6 +18,7 @@ self.addEventListener('push', event => {
   event.waitUntil(self.registration.showNotification(data.title || 'iProMx', {
     body: data.body || '',
     icon: data.icon || 'https://ik.imagekit.io/ipromx/images/logo192.webp',
+    image: data.image || undefined,
     tag: data.tag || 'ipromx',
     data: { url: data.url || '/' }
   }));
