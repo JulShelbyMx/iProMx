@@ -37,14 +37,14 @@
     return list.reduce(function (p, src) { return p.then(function () { return script(src); }); }, Promise.resolve());
   }
 
-  // Config Firebase (Netlify Function) : chargée comme <script> (plus d'eval / new Function,
+  // Configuration Firebase (backend Oracle) : chargée comme <script> (plus d'eval / new Function,
   // donc compatible avec une CSP sans 'unsafe-eval'). Contrat de la Function inchangé.
   var _cfg;
   function firebaseConfig() {
     if (isLocal || w.__FIREBASE_CONFIG__) return Promise.resolve();
     return _cfg || (_cfg = new Promise(function (res) {
       var s = d.createElement('script');
-      s.src = '/.netlify/functions/firebase-config';
+      s.src = '/api/firebase-config';
       s.onload = function () { res(); };
       s.onerror = function () { console.error('[IPX] Configuration Firebase indisponible'); res(); };
       d.head.appendChild(s);

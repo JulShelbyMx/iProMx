@@ -257,7 +257,7 @@ async function checkLiveBadge() {
   const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
   if (isLocal) return;
   try {
-    const r = await fetch('/.netlify/functions/live-on-twitch');
+    const r = await fetch('/api/live-on-twitch');
     const d = await r.json();
     badge.style.display = d.status === 'online' ? 'flex' : 'none';
     if (d.status === 'online') badge.title = d.streamTitle || 'Live en cours';
@@ -461,7 +461,7 @@ window.initMiniPip = initMiniPip;
 // les robots de prévisualisation (Discord, Twitter/X, Facebook...) ne
 // lisent QUE le HTML statique et n'exécutent pas de JS — pour un aperçu
 // vraiment personnalisé par personnage/épisode sur ces plateformes, il
-// faudrait une fonction serveur (Netlify Edge Function) dédiée.
+// faudrait une fonction serveur (route backend dédiée) dédiée.
 function syncOG({ title, desc, image }) {
   if (title) {
     const t = document.getElementById('ogTitle'); if (t) t.setAttribute('content', title);

@@ -1,6 +1,6 @@
 // iProMx : abonnement Web Push via Cheezivo, sans demande automatique.
 (() => {
-  const server = '/.netlify/functions/push-proxy?route='
+  const server = '/api/push-proxy?route='
   const topics = ['ipromx'];
   const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const needsInstall = () => (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone;

@@ -4,12 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>iPROMX — Épisode</title>
-  <meta name="description" content="Regarder cet épisode sur l'univers iPROMX.">
+  <meta name="description" content="Regardez les épisodes de L’Univers d’iProMx : séries, histoires et aventures réunies sur une plateforme de streaming.">
   <meta property="og:type" content="video.episode">
   <meta property="og:site_name" content="L'Univers d'iProMx">
   <meta property="og:title" content="iPROMX — Épisode" id="ogTitle">
   <meta property="og:description" content="Regarder cet épisode sur l'univers iPROMX." id="ogDesc">
   <meta property="og:image" content="https://ik.imagekit.io/ipromx/images/logoblanc.webp" id="ogImage">
+  <script>
+    (() => {
+      const url = 'https://ipromx.fr' + location.pathname;
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = url;
+      let og = document.querySelector('meta[property="og:url"]');
+      if (!og) {
+        og = document.createElement('meta');
+        og.setAttribute('property', 'og:url');
+        document.head.appendChild(og);
+      }
+      og.content = url;
+    })();
+  </script>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#040b0e">
   <link rel="icon" href="https://ik.imagekit.io/ipromx/images/logo.webp">

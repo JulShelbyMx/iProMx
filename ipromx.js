@@ -199,7 +199,7 @@ function initScrollTopBtn() {
 async function checkTwitchLive() {
   const badge = $('liveBadge');
 
-  // En local : erreur orange (la fonction Netlify ne tourne pas)
+  // En local : erreur orange (la route backend Oracle ne tourne pas)
   if(IS_LOCAL) {
     _setLiveBadge('error');
     _setLiveSection('error', null);
@@ -208,7 +208,7 @@ async function checkTwitchLive() {
 
   try {
     // 1. Statut online/offline
-    const res = await fetch('/.netlify/functions/live-on-twitch');
+    const res = await fetch('/api/live-on-twitch');
     if(!res.ok) throw new Error('http_' + res.status);
     const data = await res.json();
     if(data.error) throw new Error(data.error);
@@ -221,7 +221,7 @@ async function checkTwitchLive() {
       _setLiveBadge('offline');
       // Appel secondaire pour date + titre
       try {
-        const res2 = await fetch('/.netlify/functions/live-on-twitch', {
+        const res2 = await fetch('/api/live-on-twitch', {
           headers: { 'x-last-live': 'true' }
         });
         const data2 = await res2.json();
@@ -3062,14 +3062,14 @@ function loadSavedTheme() {
 // Débloque : thème libre en mode invité (plus de restriction "1 seule fois")
 // + ZY sans limite de messages/jour pour les invités.
 // Le mot de passe n'est JAMAIS stocké côté client : il est vérifié par une
-// fonction Netlify qui lit la variable d'environnement DEV_MODE_PASSWORD.
+// route backend Oracle qui lit la variable d'environnement DEV_MODE_PASSWORD.
 const DEV_MODE_KEY = 'ipx_dev_mode';
 function isDevMode() { return localStorage.getItem(DEV_MODE_KEY) === '1'; }
 function disableDevMode() { localStorage.removeItem(DEV_MODE_KEY); }
 async function tryEnableDevMode(password) {
   if (!password || !password.trim()) return { ok:false, error:'Mot de passe requis.' };
   try {
-    const res = await fetch('/.netlify/functions/verify-dev-password', {
+    const res = await fetch('/api/verify-dev-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: password.trim() })
@@ -3699,11 +3699,11 @@ const IA = (() => {
     if (history.length > 10) history = history.slice(-10);
 
     const isLocal = ['localhost','127.0.0.1',''].includes(location.hostname) || location.protocol==='file:';
-    if (isLocal) { history.pop(); return { error:'ZY indisponible en local. Lance "netlify dev".' }; }
+    if (isLocal) { history.pop(); return { error:'ZY indisponible sur cette prévisualisation locale.' }; }
 
     _sending = true;
     try {
-      const res = await fetch('/.netlify/functions/ia', {
+      const res = await fetch('/api/ia', {
         method:  'POST',
         headers: { 'Content-Type':'application/json' },
         // On envoie UNIQUEMENT les messages (system est côté serveur dans ia.js)

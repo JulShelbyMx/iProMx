@@ -38,7 +38,7 @@ async function scenario(otherTab) {
   firebase.auth.Auth = { Persistence: { LOCAL: 'local' } };
   const ctx = {
     console, setTimeout, clearTimeout, firebase,
-    location: { hostname: 'ipromx.netlify.app', protocol: 'https:' },
+    location: { hostname: 'ipromx.fr', protocol: 'https:' },
     window: { __FIREBASE_CONFIG__: { apiKey: 'x' } },
     fetch: async () => ({ ok: true, status: 200 }),
     localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: k => store.delete(k) },

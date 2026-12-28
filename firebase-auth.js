@@ -153,7 +153,7 @@ const AUTH = {
     if (cleanUsername.length > 30) return { ok: false, error: 'Pseudo trop long (max. 30 caractères).' };
 
     try {
-      const rlRes = await fetch('/.netlify/functions/check-register-limit', {
+      const rlRes = await fetch('/api/check-register-limit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
       });

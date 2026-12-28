@@ -1,7 +1,21 @@
+# Dépendances et builds
 node_modules/
 dist/
 dist-dev/
-.env
-.DS_Store
+coverage/
 
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+firebase-admin*.json
+
+# Fichiers temporaires
+.DS_Store
 *.log
+
+# Sauvegardes locales
+server/*.bak

@@ -25,9 +25,10 @@ function walk(dir, relative = '') {
 
 const publicFiles = [
   'index.html', 'episode.html', 'character.html', 'cinematic.html', 'mapping.html',
-  'app.js', 'data.js', 'firebase-auth.js', 'ipromx.js', 'styles.css', 'player.css',
+  'app.js', 'data.js', 'firebase-auth.js', 'ipromx.js', 'push.js', 'sw.js', 'styles.css', 'player.css',
   'manifest.json', 'sitemap.xml', '_redirects', 'character-history.json', 'well-known/discord',
   '404.html', 'confidentialite.html', 'mentions-legales.html', 'conditions.html', 'robots.txt',
+  'vidéos/3frèresintro.mp4', 'vidéos/3frèresintro.vtt', 'vidéos/adriananimation1.mp4', 'vidéos/phénixanimation1.mp4',
 ];
 const infoPath = path.join(DIST, 'build-info.json');
 ok(fs.existsSync(infoPath), 'build-info.json absent');
@@ -55,7 +56,7 @@ const indexHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 const runtimeMatch = indexHtml.match(/<script>([^]*?\.IPX\s*=[^]*?)<\/script>/);
 ok(Boolean(runtimeMatch), 'runtime IPX introuvable dans index.html');
 if (runtimeMatch) {
-  const sandbox = { window: {}, document: {}, location: { hostname: 'ipromx.netlify.app', protocol: 'https:' }, setTimeout() {}, setInterval() {}, fetch() {} };
+  const sandbox = { window: {}, document: {}, location: { hostname: 'ipromx.fr', protocol: 'https:' }, setTimeout() {}, setInterval() {}, fetch() {} };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
   vm.runInContext(runtimeMatch[1], sandbox);
@@ -72,13 +73,13 @@ const sequence = [...sourceIndex.matchAll(/IPX\.sequence\(\[([^\]]+)\]/g)][0];
 ok(Boolean(sequence), 'IPX.sequence introuvable dans index.html');
 if (sequence) {
   const order = sequence[1].match(/'([^']+)'/g).map(value => value.slice(1, -1));
-  ok(JSON.stringify(order) === JSON.stringify(['/firebase-auth.js', '/data.js', '/app.js', 'https://www.youtube.com/iframe_api', '/ipromx.js']), 'ordre de chargement index.html modifié : ' + order.join(' → '));
+  ok(JSON.stringify(order) === JSON.stringify(['/firebase-auth.js', '/data.js', '/app.js', 'https://www.youtube.com/iframe_api', '/push.js', '/ipromx.js']), 'ordre de chargement index.html modifié : ' + order.join(' → '));
 }
 
 // Syntaxe de toutes les fonctions, y compris les modules partagés imbriqués.
 const sourceFiles = [
   ...fs.readdirSync(ROOT).filter(file => file.endsWith('.js')).map(file => path.join(ROOT, file)),
-  ...walk(path.join(ROOT, 'netlify/functions')).filter(file => file.endsWith('.js')).map(file => path.join(ROOT, 'netlify/functions', file)),
+  ...walk(path.join(ROOT, 'server/routes')).filter(file => /\.c?js$/.test(file)).map(file => path.join(ROOT, 'server/routes', file)),
 ];
 for (const file of sourceFiles) {
   const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
@@ -99,7 +100,7 @@ const buildSource = fs.readFileSync(path.join(ROOT, 'scripts/build.mjs'), 'utf8'
 ok(/Object\.values\(raw\)[^;]*runtimeRaw/.test(buildSource), 'runtime non inclus dans le build ID');
 
 // Aucun fichier serveur/configuration ne doit être publié.
-for (const hidden of ['netlify', 'package.json', 'package-lock.json', 'netlify.toml', 'scripts', 'versioning.json', '.env', 'test']) {
+for (const hidden of ['server', 'backup', 'package.json', 'package-lock.json', 'scripts', 'versioning.json', '.env', 'test']) {
   ok(!distFiles.some(file => file === hidden || file.startsWith(`${hidden}/`)), `fichier/dossier privé publié : ${hidden}`);
 }
 for (const file of distFiles.filter(file => /\.(js|html|json)$/.test(file))) {

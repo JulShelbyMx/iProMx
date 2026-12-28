@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Serveur local minimal qui imite netlify.toml (redirections 200 + en-têtes de cache) pour tester dist/.
+// Serveur local minimal qui reproduit les règles de réécriture (redirections 200 + en-têtes de cache) pour tester dist/.
 // Usage : node scripts/serve.mjs [port]   (par défaut 8888)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ const PORT = +process.argv[2] || +process.env.PORT || 8888;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
                 '.json': 'application/json', '.xml': 'application/xml', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml' };
 
-function rewrite(p) {                                   // même ordre que netlify.toml
+function rewrite(p) {                                   // même ordre que les règles du serveur
   if (/^\/cinematics\/ep/.test(p)) return '/cinematic.html';
   if (/^\/mappings\/ep/.test(p))   return '/mapping.html';
   if (/^\/cinematics\/?$|^\/mappings\/?$/.test(p)) return '/index.html';
@@ -26,7 +26,6 @@ http.createServer((req, res) => {
   let p;
   try { p = decodeURIComponent(url.pathname); }
   catch { res.writeHead(400); return res.end('Bad Request'); }
-  if (p.startsWith('/.netlify/functions/')) { res.writeHead(404); return res.end('functions: utiliser `netlify dev`'); }
   if (p === '/') p = '/index.html';
   let file = path.join(DIST, p);
   if (!file.startsWith(DIST)) { res.writeHead(403); return res.end(); }

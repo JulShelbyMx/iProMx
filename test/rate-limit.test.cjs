@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { consumeRateLimit } = require('../netlify/functions/lib/rate-limit');
+const { consumeRateLimit } = require('../server/lib/rate-limit.cjs');
 
 class FakeFirestore {
   constructor() { this.docs = new Map(); }

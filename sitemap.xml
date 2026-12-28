@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ipromx.netlify.app/</loc>
-    <lastmod>2026-03-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://ipromx.fr/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ipromx.netlify.app/confidentialite</loc>
+    <loc>https://ipromx.fr/conditions</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ipromx.netlify.app/mentions-legales</loc>
+    <loc>https://ipromx.fr/confidentialite</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://ipromx.netlify.app/conditions</loc>
+    <loc>https://ipromx.fr/mentions-legales</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

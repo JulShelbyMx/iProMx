@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * iPROMX — build statique pour Netlify
+ * iPROMX — build du site iProMx
  *
  *  Sources (racine)  ──►  dist/
  *
@@ -122,6 +122,37 @@ if (!DEV) {
   }
   if (problems.length) fail('Audit versionnage :\n  - ' + problems.join('\n  - '));
 }
+
+
+// ── 3. Médias publics : vidéos et sous-titres ────────────────
+const videoRoot = path.join(ROOT, 'vidéos');
+let videoFiles = 0;
+
+function copyVideoTree(src, dest) {
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+
+    if (entry.isSymbolicLink()) fail('Lien symbolique interdit dans vidéos/: ' + entry.name);
+
+    if (entry.isDirectory()) {
+      fs.mkdirSync(to, { recursive: true });
+      copyVideoTree(from, to);
+    } else if (entry.isFile()) {
+      if (!/\.(mp4|vtt)$/i.test(entry.name)) {
+        fail('Extension non autorisée dans vidéos/: ' + entry.name);
+      }
+      fs.mkdirSync(dest, { recursive: true });
+      fs.copyFileSync(from, to);
+      videoFiles++;
+    }
+  }
+}
+
+if (!fs.existsSync(videoRoot) || !fs.statSync(videoRoot).isDirectory()) {
+  fail('Dossier vidéos/ absent.');
+}
+copyVideoTree(videoRoot, path.join(OUT, 'vidéos'));
 
 const kb = n => (n / 1024).toFixed(1).padStart(7) + ' Ko';
 console.log(`✓ iProMx build ${DEV ? '(dev)' : build} → dist/  (${files.length} fichiers, salt="${salt}")`);
