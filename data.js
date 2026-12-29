@@ -2569,11 +2569,11 @@ foster: {
   // pour que le modal réapparaisse pour tout le monde.
  updateModal: {
   active: true,
-  version: '1.18.0',
+  version: '1.19.0',
   label: 'DERNIÈRE MISE À JOUR',
   texts: [
-    '✔ Patch : Correction d\'un bug d\'inscription sur le site ',
-    '✔ NOUVEAUTÉ : AJOUT D\'UN RÉEL SYSTÈME DE NOTIFICATION : Activez les pour être à jour ! ',
+    '🌐 L’Univers d’iProMx est désormais accessible sur https://ipromx.fr. L’ancienne adresse ipromx.netlify.app redirige automatiquement vers le nouveau site.',
+    "✔ NOUVEAUTÉ : AJOUT D'UN RÉEL SYSTÈME DE NOTIFICATION : Activez les pour être à jour !",
     '✔ Nouveaux personnages ajoutés : Enzo CASTELLI, Jason DUVAL, Kane FOSTER !',
     '⌛ Audio (Lore) : A venir : Aaron FLASH, David JR Flash, Damon FLASH'
   ]
