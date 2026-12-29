@@ -277,10 +277,11 @@ function parsePath() {
   // Pretty URL mode: /cinematics/ep{n}
   const parts = location.pathname.replace(/^\//, '').split('/').filter(Boolean);
   if (parts[0] === 'cinematics' && parts[1]) {
-    const n = parseInt(parts[1].replace('ep', ''));
-    if (!isNaN(n)) return { view: 'cinematic', idx: n };
+    const match = /^ep(0|[1-9]\d*)$/.exec(parts[1]);
+    if (match) return { view: 'cinematic', idx: Number(match[1]) };
+    return { view: 'cinematic', idx: -1 };
   }
-  return { view: 'cinematic', idx: 0 };
+  return { view: 'cinematic', idx: -1 };
 }
 
 // ── Video loaders ────────────────────────────────────────────────
@@ -373,7 +374,9 @@ function render(route) {
   const thumb = c.image || (c.videoId ? `https://i.ytimg.com/vi/${c.videoId}/mqdefault.jpg` : 'https://ik.imagekit.io/ipromx/images/flash.jpg');
 
   document.title = `${c.title} — Cinématiques · iPROMX`;
-  syncOG({ title: `${c.title} | iPROMX`, desc: c.desc || 'Regarder cette cinématique sur l\'univers iPROMX.', image: thumb });
+  const seoDesc = (c.desc || `Découvrez ${c.title}, une cinématique de l'Univers iProMx.`).slice(0,160);
+  document.querySelector('meta[name="description"]').content = seoDesc;
+  syncOG({ title: `${c.title} | iPROMX`, desc: seoDesc, image: thumb });
 
   // Breadcrumb
   const bcTitle = document.getElementById('bcCineTitle');

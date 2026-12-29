@@ -299,30 +299,11 @@ async function callOpenRouter(apiKey, messages) {
 
 // ── FIREBASE ADMIN (rate-limit par userId) ────────────────────
 // ── FIREBASE ADMIN (rate-limit par userId) ────────────────────
-const { initializeApp, cert, getApps } = require('firebase-admin/app');
-const { getFirestore } = require('firebase-admin/firestore');
-
-let _adminDb = null;
+const { getDb } = require('../lib/firebase-db.cjs');
 
 function getAdminDb() {
-  if (_adminDb) return _adminDb;
-
   try {
-    const svc = process.env.FIREBASE_ADMIN_KEY;
-
-    if (!svc) {
-      log.warn('FIREBASE_ADMIN_KEY absente, rate-limit userId désactivé');
-      return null;
-    }
-
-    if (getApps().length === 0) {
-      initializeApp({
-        credential: cert(JSON.parse(svc)),
-      });
-    }
-
-    _adminDb = getFirestore();
-    return _adminDb;
+    return getDb();
   } catch (e) {
     log.warn('Firebase Admin init échoué: ' + e.message);
     return null;

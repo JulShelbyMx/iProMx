@@ -413,8 +413,9 @@ function render(route){
   if(!char||!u){location.replace('/404.html');return;}
 
   document.title=`${char.name} · L'Univers d'iProMx`;
-  document.querySelector('meta[name=description]').content=(char.description||'').slice(0,160);
-  syncOG({ title: `${char.name} | iPROMX`, desc: (char.description||'Découvre ce personnage sur l\'Univers iPROMX.').slice(0,160), image: char.banner||u.banner||char.image });
+  const seoDesc = (char.description || `Découvrez ${char.name}, son histoire et ses épisodes dans l'Univers iProMx.`).slice(0,160);
+  document.querySelector('meta[name="description"]').content = seoDesc;
+  syncOG({ title: `${char.name} | iPROMX`, desc: seoDesc, image: char.banner||u.banner||char.image });
 
   const hero    = document.getElementById('charHero');
   const heroImg = document.getElementById('charHeroImg');

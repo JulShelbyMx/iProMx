@@ -15,6 +15,8 @@ const routes = new Map([
   ['/api/live-on-twitch', require('./routes/live-on-twitch.cjs')],
   ['/api/push-proxy', require('./routes/push-proxy.cjs')],
   ['/api/ia', require('./routes/ia.cjs')],
+  ['/api/presence', require('./routes/presence.cjs')],
+  ['/api/account-count', require('./routes/account-count.cjs')],
 ]);
 
 const TYPES = {

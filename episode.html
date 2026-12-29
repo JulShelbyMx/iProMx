@@ -273,7 +273,9 @@ function render(route){
 
   const ep=_eps[_epIdx];
   document.title=`${ep.title} — ${_char.name}`;
-  syncOG({ title: `${ep.title} — ${_char.name} | iPROMX`, desc: `Regarde cet épisode de ${_char.name} sur l'Univers iPROMX.`, image: (typeof epThumb==='function'?epThumb(ep):'') });
+  const seoDesc = `${ep.title} : épisode de ${_char.name} dans l'univers ${_u.name || 'iProMx'}. Retrouvez sa vidéo et ses informations sur iProMx.`.slice(0,160);
+  document.querySelector('meta[name="description"]').content = seoDesc;
+  syncOG({ title: `${ep.title} — ${_char.name} | iPROMX`, desc: seoDesc, image: (typeof epThumb==='function'?epThumb(ep):'') });
 
   // Back button
   const backBtn=document.getElementById('backBtn');

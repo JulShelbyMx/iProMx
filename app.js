@@ -463,15 +463,24 @@ window.initMiniPip = initMiniPip;
 // vraiment personnalisé par personnage/épisode sur ces plateformes, il
 // faudrait une fonction serveur (route backend dédiée) dédiée.
 function syncOG({ title, desc, image }) {
-  if (title) {
-    const t = document.getElementById('ogTitle'); if (t) t.setAttribute('content', title);
-  }
-  if (desc) {
-    const d = document.getElementById('ogDesc'); if (d) d.setAttribute('content', desc);
-  }
-  if (image) {
-    const i = document.getElementById('ogImage'); if (i) i.setAttribute('content', image);
-  }
+  const setMeta = (selector, attr, key, value) => {
+    if (!value) return;
+    let el = document.querySelector(selector);
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(attr, key);
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', value);
+  };
+
+  setMeta('#ogTitle', 'id', 'ogTitle', title);
+  setMeta('#ogDesc', 'id', 'ogDesc', desc);
+  setMeta('#ogImage', 'id', 'ogImage', image);
+
+  setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+  setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc);
+  setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
 }
 window.syncOG = syncOG;
 
@@ -482,3 +491,62 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeShortcutsModal();
   if ((e.key === 'g' || e.key === 'G') && typeof surpriseMe === 'function') surpriseMe();
 });
+
+(() => {
+  const start = () => {
+    const footer = document.querySelector('.site-footer .footer-inner');
+    let counter = document.getElementById('ipx-live-visitors');
+    if (footer && !counter) {
+      counter = document.createElement('span');
+      counter.id = 'ipx-live-visitors';
+      counter.style.cssText = 'font-size:.65rem;color:var(--text-muted)';
+      counter.textContent = '● Visiteurs en ligne : …';
+      footer.appendChild(counter);
+    }
+    const beat = async () => {
+      try {
+        const r = await fetch('/api/presence', {
+          method: 'POST', credentials: 'same-origin', cache: 'no-store'
+        });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (counter) counter.textContent =
+          `● ${d.online} visiteur${d.online > 1 ? 's' : ''} en ligne`;
+      } catch (_) {}
+    };
+    beat();
+    setInterval(beat, 25000);
+  };
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();
+
+
+;(() => {
+  const start = () => {
+    const footer = document.querySelector('.site-footer .footer-inner');
+    if (!footer) return;
+    let counter = document.getElementById('ipx-account-count');
+    if (!counter) {
+      counter = document.createElement('span');
+      counter.id = 'ipx-account-count';
+      counter.style.cssText = 'font-size:.65rem;color:var(--text-muted)';
+      counter.textContent = '● Comptes créés : …';
+      footer.appendChild(counter);
+    }
+    const update = async () => {
+      try {
+        const r = await fetch('/api/account-count', {cache:'no-store'});
+        if (!r.ok) return;
+        const d = await r.json();
+        counter.textContent = '● ' + Number(d.count).toLocaleString('fr-FR') + ' comptes créés';
+      } catch (_) {}
+    };
+    update();
+    setInterval(update, 300000);
+  };
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
